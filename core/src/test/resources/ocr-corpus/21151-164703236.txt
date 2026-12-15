@@ -1,0 +1,35 @@
+156 1 Villa Ciudad
+205 0 Jardín EI
+270 11 Libertador
+1132 4 sic
+1259 9 ER
+1686 14 Y
+562 159 Caseros
+806 134 Ramosa
+975 172 San Justo
+1088 169 acmeX Exclusiva
+1322 85 912 ARS/km est.
+1188 86 21.151 ARS
+486 473 AGRONOMÍA
+1550 170 6 min (1.2 km)
+963 518 vIĻA LuGANO
+1622 168 Arribeños, CABA - Nuñez
+1690 170 lh 2 min (22.0 km)
+1824 171 Matanza
+1404 107 ★ 4,92 (396) 9 +2.300,00 ARS incluido
+2344 47 Carlos
+1756 170 Coronel Brandsen 1290, San Justo, La
+1935 116 AY viaje largo (40+ min)
+317 889 Aeroparqu
+363 860 Jorge Newbe
+408 943 (AEP)
+2099 454 Aceptar
+253 975 +
+693 899 BOED O
+811 907 NUEVA
+854 881 POMPEY.
+1110 914 X
+569 958 Buen
+1379 1035 int
+1870 1047 Irz
+2061 1050 ng

@@ -1,0 +1,18 @@
+15 29 12:03
+50 57 Hospital Alemán
+545 63 2 AcmeX
+607 47 ARS5,705
+416 305 Sanatorio de la
+446 322 Providencia
+694 48 18 min 3.0 km•ARS1,902/km est.
+744 63 ★ 4.98 (99)
+806 62 4 +ARS2,115.00 incluido
+894 101 4 min (0.5 km)
+16 497 5.l 88
+933 100 Av. Pueyrredón, CABA - Balvanera
+968 58 h 14 min (2.5 km)
+1010 102 Marcelo Torcuato de Alvear 1450,
+1048 101 CABA - Recoleta
+1142 231 Me interesa
+151 513 bA SAN
+563 518 X

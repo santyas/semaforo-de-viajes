@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Semáforo de viajes</string>
+    <string name="service_label">Semáforo de viajes</string>
+    <string name="service_description">Lee las ofertas de la app de viajes en pantalla y muestra un semáforo según tus criterios. No toca ni acepta nada, y no guarda capturas.</string>
+</resources>

@@ -1,0 +1,32 @@
+23 0 MALLO
+876 10 aller
+923 10 ecería
+1563 10 LI
+1849 4 lin
+1906 8 er
+1948 8 no-
+2144 22 T
+679 180 ABILDO
+145 279 AVENIDA DEL LIBERTADOR
+1061 109 2 Acme Priority Exclusiva
+622 399 CONGRESO
+1162 88 4.577 ARS
+1301 85 1.578 ARS/km est.
+1379 169 4,93 (402)
+-6 547 OLDO-uGONES
+1485 108 9 +510,00 ARS incluido
+1736 190 3 min (0.4 km)
+1377 493 Verificado
+1875 177 1l min (2.5 km)
+2362 327 NO
+1621 185 +477,00 ARS incluido para inicio de
+1810 168 Avenida Cabildo, CABA - Nuñez
+846 743 Fleni
+1950 172 Museo River Plate, CABA - Belgrano
+2099 454 Aceptar
+699 986 BAJ
+752 916 BELGR
+1084 914 X
+398 960 Convit
+1079 1039 Ick
+1814 1051 gla

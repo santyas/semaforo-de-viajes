@@ -1,0 +1,75 @@
+import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+// La app de viajes que se observa no está escrita en el repo: se toma de local.properties
+// (target.package y target.brand, ver README). Sin eso se compila con una app ficticia, que
+// nunca aparece en pantalla, así que el semáforo no evalúa nada.
+val localProperties = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+val targetPackage: String = localProperties.getProperty("target.package") ?: "com.example.driver"
+val targetBrand: String = localProperties.getProperty("target.brand") ?: "Acme"
+if (localProperties.getProperty("target.package") == null) {
+    logger.warn("Semáforo: falta target.package en local.properties; se compila con una app ficticia.")
+}
+
+android {
+    namespace = "ar.viajes.semaforo"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "ar.viajes.semaforo"
+        minSdk = 30
+        targetSdk = 36
+        versionCode = 1
+        versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "TARGET_PACKAGE", "\"$targetPackage\"")
+        buildConfigField("String", "TARGET_BRAND", "\"$targetBrand\"")
+        manifestPlaceholders["targetPackage"] = targetPackage
+    }
+
+    buildTypes {
+        release { isMinifyEnabled = false }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+}
+
+kotlin {
+    compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
+}
+
+dependencies {
+    implementation(project(":core"))
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.material3)
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.activity.compose)
+    implementation(libs.core.ktx)
+    implementation(libs.datastore.preferences)
+    implementation(libs.graphics.path)
+    implementation(libs.serialization.json)
+    implementation(libs.coroutines.android)
+    implementation(libs.coroutines.play.services)
+    implementation(libs.mlkit.text)
+
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+}

@@ -1,0 +1,28 @@
+41 59 21:04
+544 10 Castelar
+941 10 zá
+24 295 er
+202 234 Depuración por USB activada · ahora
+253 234 Presiona para desactivarla
+371 249 Caseros,
+705 91 Isidro Casanova
+975 110 2 acme Priority Exclusiva
+1070 86 23.208 ARS
+1213 82 721 ARS/km est.
+1297 170 5,00 (2)
+1299 444 Verificado
+1550 170 2 min (0.2 km)
+1687 183 48 min (32.0 km)
+42 771 Xl 244
+375 653 Buenos Aires
+1622 171 Cdad. de la Paz, CABA - Nuñez
+1935 116 AY Viaje largo (40+ min)
+1434 206 2.115,00 ARS incluido para inicio de
+2099 454 Aceptar
+276 882 SONDA 16
+851 717 Banfield
+568 778 Avellaneda
+1001 913 X
+1762 172 Barrio Obrero, Lima y Salta, Ingeniero
+1822 171 Budge, Lomas de Zamora
+1069 1041 rei

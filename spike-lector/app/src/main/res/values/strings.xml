@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sonda ofertas</string>
+    <string name="service_label">Sonda ofertas (prueba)</string>
+    <string name="service_desc">Prueba descartable: guarda lo que se puede leer de la pantalla de la app de viajes cuando aparece una oferta. No toca ni acepta nada. Todo queda en el teléfono hasta que vos lo compartís.</string>
+</resources>

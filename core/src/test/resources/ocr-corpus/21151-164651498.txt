@@ -1,0 +1,38 @@
+165 12 /illa Ciudad
+215 1 Jardín El
+277 10 Libertador
+1151 0 sid
+1278 12 R
+1591 15 RE
+1710 7 Y
+573 155 Caseros
+814 128 Ramos a
+993 167 San Justo
+1089 169 acmeX
+1323 84 912 ARS/km est.
+1092 358 Exclusiva
+1188 86 21.151 ARS
+494 481 AGRONOMÍA
+1550 170 6 min (1.2 km)
+1622 168 Arribeños, CABA- Nuñez
+1824 171 Matanza
+952 498 vÌNA LuGANG
+1690 170 lh 2 min (22.0 km)
+1404 107 ★ 4,92 (396) 9 +2.300,00 ARS incluido
+1936 117 Ay Viaje largo (40+ min)
+2280 134 BARRIOWiSTA
+2325 233 LINDA
+315 892 Aeroparqu
+368 863 Jorge Newb
+419 946 (AEP)
+2099 454 Aceptar
+1762 170 Coronel Brandsen 1290, San Justo, La
+706 873 -BOED O
+825 911 NUEVA
+868 874 POMPEY
+582 946 Buen
+1110 914 X
+1404 1038 Ln
+1598 1038 np
+1900 1038 ur
+2090 1057 no

@@ -1,0 +1,25 @@
+20 0 Boulogne Sur
+78 80 Mer
+464 10 lar
+754 1 Catán
+994 11 in
+328 358 BuenosAires
+683 414 Banfield
+918 109 2 AcmeX Exclusiva
+1021 86 29.241 ARS
+1161 86 678 ARS/km est.
+1237 169 4,96 (128)
+483 463 Avellaneda
+1490 170 13 min (4.1 km)
+1345 108 9 +630,00 ARS incluido
+1241 489 Verificado
+1617 167 Vicente Lopez
+1554 168 Aristóbulo del Valle, Vicente Lopez,
+1688 170 lhl8 min (39.0 km)
+738 784 Berazatequi
+1762 171 Calle 848 1460, San Francisco Solano,
+1822 170 Quilmes
+1935 116 SỬ Viaje largo (40+ min)
+2099 454 Aceptar
+943 915 X
+1075 1037 ir

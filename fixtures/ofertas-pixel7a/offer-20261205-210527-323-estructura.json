@@ -1,0 +1,855 @@
+{
+  "capturedAt": 1796515527324,
+  "forced": false,
+  "reason": "estructura",
+  "sdk": 37,
+  "allTexts": [
+    "En uso: ubicación.",
+    "SONDA · 20",
+    "Atrás",
+    "Botón de inicio",
+    "Recientes",
+    "Sistema Android",
+    "•",
+    "ahora",
+    "Contraer",
+    "Depuración por USB activada",
+    "Presiona para desactivarla",
+    "opciones para posponer notificaciones",
+    "21:05",
+    "21:05",
+    "Notificación de Sistema Android: ",
+    "Notificación de Acme Driver: ",
+    "Timbre en silencio",
+    "Red móvil, señal completa",
+    "Tres barras de Wi-Fi",
+    "Batería cargando: 24%"
+  ],
+  "windows": [
+    {
+      "windowId": 21,
+      "type": "SYSTEM",
+      "layer": 5,
+      "active": false,
+      "focused": false,
+      "package": "com.android.systemui",
+      "bounds": "1027 0 1080 118",
+      "rootNull": false,
+      "nodeCount": 3,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 0 1080 136",
+        "kids": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/privacy_dot_top_right_container",
+            "desc": "En uso: ubicación.",
+            "b": "1027 0 1080 118",
+            "kids": [
+              {
+                "cls": "android.widget.ImageView",
+                "id": "com.android.systemui:id\/privacy_dot",
+                "b": "1027 51 1043 67"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "windowId": 32,
+      "type": "ACCESSIBILITY_OVERLAY",
+      "layer": 4,
+      "active": false,
+      "focused": false,
+      "package": "ar.viajes.probe",
+      "bounds": "849 260 1056 327",
+      "rootNull": false,
+      "nodeCount": 1,
+      "tree": {
+        "cls": "android.widget.TextView",
+        "text": "SONDA · 20",
+        "b": "849 260 1056 327",
+        "click": true
+      }
+    },
+    {
+      "windowId": 25,
+      "type": "SYSTEM",
+      "layer": 3,
+      "title": "Barra de navegación",
+      "active": false,
+      "focused": false,
+      "package": "com.google.android.apps.nexuslauncher",
+      "bounds": "0 2274 1080 2400",
+      "rootNull": false,
+      "nodeCount": 11,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 2274 1080 2400",
+        "kids": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.google.android.apps.nexuslauncher:id\/taskbar_container",
+            "b": "0 2274 1080 2400",
+            "kids": [
+              {
+                "cls": "android.view.View",
+                "id": "com.google.android.apps.nexuslauncher:id\/taskbar_scrim",
+                "b": "0 2274 1080 2400"
+              },
+              {
+                "cls": "android.widget.FrameLayout",
+                "id": "com.google.android.apps.nexuslauncher:id\/navbuttons_view",
+                "b": "0 2274 1080 2400",
+                "kids": [
+                  {
+                    "cls": "android.widget.FrameLayout",
+                    "id": "com.google.android.apps.nexuslauncher:id\/start_contextual_buttons",
+                    "b": "68 2274 162 2400"
+                  },
+                  {
+                    "cls": "android.widget.LinearLayout",
+                    "id": "com.google.android.apps.nexuslauncher:id\/end_nav_buttons",
+                    "b": "162 2274 917 2400",
+                    "kids": [
+                      {
+                        "cls": "android.widget.ImageView",
+                        "id": "com.google.android.apps.nexuslauncher:id\/back",
+                        "desc": "Atrás",
+                        "b": "164 2279 352 2395",
+                        "click": true
+                      },
+                      {
+                        "cls": "android.widget.ImageView",
+                        "id": "com.google.android.apps.nexuslauncher:id\/home",
+                        "desc": "Botón de inicio",
+                        "b": "434 2279 644 2395",
+                        "click": true
+                      },
+                      {
+                        "cls": "android.widget.ImageView",
+                        "id": "com.google.android.apps.nexuslauncher:id\/recent_apps",
+                        "desc": "Recientes",
+                        "b": "726 2279 914 2395",
+                        "click": true
+                      }
+                    ]
+                  },
+                  {
+                    "cls": "android.widget.FrameLayout",
+                    "id": "com.google.android.apps.nexuslauncher:id\/end_contextual_buttons",
+                    "b": "918 2274 1012 2400"
+                  }
+                ]
+              },
+              {
+                "cls": "android.widget.FrameLayout",
+                "id": "com.google.android.apps.nexuslauncher:id\/taskbar_bubbles_container",
+                "b": "0 2274 1080 2400"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "windowId": 19,
+      "type": "SYSTEM",
+      "layer": 2,
+      "active": false,
+      "focused": false,
+      "package": "com.android.systemui",
+      "bounds": "42 150 1038 516",
+      "rootNull": false,
+      "nodeCount": 43,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "id": "com.android.systemui:id\/scene_window_root",
+        "b": "0 0 1080 2400",
+        "kids": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "b": "0 0 1080 2400",
+            "kids": [
+              {
+                "cls": "androidx.compose.ui.platform.ComposeView",
+                "b": "0 0 1080 2400",
+                "kids": [
+                  {
+                    "cls": "android.view.View",
+                    "b": "0 0 1080 2400"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "b": "0 0 1080 2400",
+            "kids": [
+              {
+                "cls": "androidx.compose.ui.platform.ComposeView",
+                "b": "0 0 1080 2400",
+                "kids": [
+                  {
+                    "cls": "android.view.View",
+                    "b": "0 0 1080 2400",
+                    "kids": [
+                      {
+                        "cls": "android.view.View",
+                        "b": "0 0 1080 2400"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cls": "android.view.ViewGroup",
+            "id": "com.android.systemui:id\/shared_notification_container",
+            "b": "0 0 1080 2400",
+            "kids": [
+              {
+                "cls": "android.widget.ScrollView",
+                "id": "com.android.systemui:id\/notification_stack_scroller",
+                "b": "0 0 1080 2316",
+                "kids": [
+                  {
+                    "cls": "android.widget.FrameLayout",
+                    "id": "com.android.systemui:id\/expandableNotificationRow",
+                    "b": "42 150 1038 516",
+                    "click": true,
+                    "kids": [
+                      {
+                        "cls": "android.widget.Button",
+                        "id": "com.android.systemui:id\/veto",
+                        "b": "42 150 168 150",
+                        "invisible": true,
+                        "click": true
+                      },
+                      {
+                        "cls": "android.view.View",
+                        "id": "com.android.systemui:id\/backgroundNormal",
+                        "b": "42 150 1038 516"
+                      },
+                      {
+                        "cls": "android.view.View",
+                        "id": "com.android.systemui:id\/backgroundDimmed",
+                        "b": "42 150 1038 516"
+                      },
+                      {
+                        "cls": "android.widget.FrameLayout",
+                        "id": "com.android.systemui:id\/expanded",
+                        "b": "42 150 1038 516",
+                        "kids": [
+                          {
+                            "cls": "android.widget.FrameLayout",
+                            "id": "android:id\/status_bar_latest_event_content",
+                            "b": "42 150 1038 516",
+                            "kids": [
+                              {
+                                "cls": "android.widget.LinearLayout",
+                                "b": "42 150 1038 516",
+                                "kids": [
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "b": "42 150 1038 374",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.RelativeLayout",
+                                        "id": "android:id\/notification_header",
+                                        "b": "42 150 1038 339",
+                                        "kids": [
+                                          {
+                                            "cls": "android.widget.FrameLayout",
+                                            "id": "android:id\/alternate_expand_target",
+                                            "b": "42 150 231 339",
+                                            "click": true
+                                          },
+                                          {
+                                            "cls": "android.view.ViewGroup",
+                                            "id": "android:id\/notification_top_line",
+                                            "b": "42 192 886 235",
+                                            "kids": [
+                                              {
+                                                "cls": "android.widget.TextView",
+                                                "id": "android:id\/app_name_text",
+                                                "text": "Sistema Android",
+                                                "b": "231 192 490 235"
+                                              },
+                                              {
+                                                "cls": "android.widget.TextView",
+                                                "id": "android:id\/time_divider",
+                                                "text": "•",
+                                                "b": "500 192 512 235"
+                                              },
+                                              {
+                                                "cls": "android.widget.TextView",
+                                                "id": "android:id\/time",
+                                                "text": "ahora",
+                                                "b": "522 192 614 235"
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "cls": "android.widget.ImageView",
+                                            "id": "android:id\/icon",
+                                            "b": "84 192 189 297"
+                                          },
+                                          {
+                                            "cls": "android.widget.Button",
+                                            "id": "android:id\/expand_button",
+                                            "desc": "Contraer",
+                                            "b": "886 150 1038 282",
+                                            "click": true,
+                                            "kids": [
+                                              {
+                                                "cls": "android.widget.LinearLayout",
+                                                "id": "android:id\/expand_button_pill",
+                                                "b": "928 192 996 240",
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.widget.ImageView",
+                                                    "id": "android:id\/expand_button_icon",
+                                                    "b": "941 195 983 237"
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "cls": "android.widget.LinearLayout",
+                                        "id": "android:id\/notification_main_column",
+                                        "b": "231 250 996 374",
+                                        "kids": [
+                                          {
+                                            "cls": "android.widget.TextView",
+                                            "id": "android:id\/title",
+                                            "text": "Depuración por USB activada",
+                                            "b": "231 250 996 300"
+                                          },
+                                          {
+                                            "cls": "android.widget.TextView",
+                                            "id": "android:id\/text",
+                                            "text": "Presiona para desactivarla",
+                                            "b": "231 321 996 374"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "id": "android:id\/actions_container",
+                                    "b": "42 374 1038 500",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.LinearLayout",
+                                        "id": "android:id\/actions_container_layout",
+                                        "b": "42 374 1038 500",
+                                        "kids": [
+                                          {
+                                            "cls": "android.widget.LinearLayout",
+                                            "b": "896 374 1038 500",
+                                            "kids": [
+                                              {
+                                                "cls": "android.widget.ImageView",
+                                                "id": "android:id\/snooze_button",
+                                                "desc": "opciones para posponer notificaciones",
+                                                "b": "896 374 1022 500",
+                                                "click": true
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "cls": "android.widget.FrameLayout",
+                        "id": "com.android.systemui:id\/fake_shadow",
+                        "b": "42 150 1038 516"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/scene_container_root_composable",
+            "b": "0 0 1080 2400",
+            "kids": [
+              {
+                "cls": "androidx.compose.ui.platform.ComposeView",
+                "b": "0 0 1080 2400",
+                "kids": [
+                  {
+                    "cls": "android.view.View",
+                    "b": "0 0 1080 2400",
+                    "kids": [
+                      {
+                        "cls": "android.view.View",
+                        "b": "0 0 1080 2400",
+                        "kids": [
+                          {
+                            "cls": "androidx.compose.ui.viewinterop.ViewFactoryHolder",
+                            "b": "0 0 1080 2400",
+                            "invisible": true,
+                            "kids": [
+                              {
+                                "cls": "android.view.View",
+                                "b": "0 0 1080 2400"
+                              }
+                            ]
+                          },
+                          {
+                            "cls": "android.view.View",
+                            "b": "0 150 1080 516"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "windowId": 22,
+      "type": "SYSTEM",
+      "layer": 1,
+      "active": false,
+      "focused": false,
+      "package": "com.android.systemui",
+      "bounds": "0 0 1080 118",
+      "rootNull": false,
+      "nodeCount": 31,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 0 1080 118",
+        "kids": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/status_bar_launch_animation_container",
+            "b": "0 0 1080 118"
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/container",
+            "b": "0 0 1080 118"
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/status_bar_container",
+            "b": "0 0 1080 118",
+            "kids": [
+              {
+                "cls": "androidx.compose.ui.platform.ComposeView",
+                "b": "0 0 1080 118",
+                "kids": [
+                  {
+                    "cls": "android.view.View",
+                    "b": "0 0 1080 118",
+                    "kids": [
+                      {
+                        "cls": "androidx.compose.ui.viewinterop.ViewFactoryHolder",
+                        "b": "0 0 1080 118",
+                        "invisible": true,
+                        "kids": [
+                          {
+                            "cls": "android.widget.FrameLayout",
+                            "id": "com.android.systemui:id\/status_bar",
+                            "b": "0 0 1080 118",
+                            "kids": [
+                              {
+                                "cls": "android.widget.LinearLayout",
+                                "id": "com.android.systemui:id\/status_bar_contents",
+                                "b": "47 0 1027 118",
+                                "kids": [
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "id": "com.android.systemui:id\/status_bar_start_side_container",
+                                    "b": "47 1 459 118",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "id": "com.android.systemui:id\/status_bar_start_side_content",
+                                        "b": "47 1 281 118",
+                                        "kids": [
+                                          {
+                                            "cls": "android.widget.LinearLayout",
+                                            "id": "com.android.systemui:id\/status_bar_start_side_except_heads_up",
+                                            "b": "47 1 281 118",
+                                            "kids": [
+                                              {
+                                                "cls": "android.widget.TextView",
+                                                "id": "com.android.systemui:id\/clock",
+                                                "text": "21:05",
+                                                "desc": "21:05",
+                                                "b": "47 30 165 88"
+                                              },
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.android.systemui:id\/notification_icon_area",
+                                                "b": "165 1 281 118",
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.ViewGroup",
+                                                    "id": "com.android.systemui:id\/notificationIcons",
+                                                    "b": "165 1 281 118",
+                                                    "kids": [
+                                                      {
+                                                        "cls": "android.widget.ImageView",
+                                                        "desc": "Notificación de Sistema Android: ",
+                                                        "b": "165 1 223 118"
+                                                      },
+                                                      {
+                                                        "cls": "android.widget.ImageView",
+                                                        "desc": "Notificación de Acme Driver: ",
+                                                        "b": "223 1 281 118"
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "cls": "androidx.compose.ui.platform.ComposeView",
+                                                "b": "165 1 165 118",
+                                                "invisible": true,
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.View",
+                                                    "b": "165 1 165 1",
+                                                    "invisible": true
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "cls": "android.view.View",
+                                    "id": "com.android.systemui:id\/cutout_space_view",
+                                    "b": "459 1 604 118"
+                                  },
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "id": "com.android.systemui:id\/status_bar_end_side_container",
+                                    "b": "604 1 1016 118",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.LinearLayout",
+                                        "id": "com.android.systemui:id\/status_bar_end_side_content",
+                                        "b": "771 1 1016 118",
+                                        "kids": [
+                                          {
+                                            "cls": "androidx.compose.ui.platform.ComposeView",
+                                            "b": "771 42 1016 76",
+                                            "kids": [
+                                              {
+                                                "cls": "android.view.View",
+                                                "b": "771 42 1016 76",
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.View",
+                                                    "id": "com.android.systemui:id\/system_icons",
+                                                    "b": "771 42 1016 76",
+                                                    "kids": [
+                                                      {
+                                                        "cls": "android.view.View",
+                                                        "id": "com.android.systemui:id\/statusIcons",
+                                                        "b": "771 42 920 76",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.widget.ImageView",
+                                                            "desc": "Timbre en silencio",
+                                                            "b": "771 42 802 76"
+                                                          },
+                                                          {
+                                                            "cls": "android.view.View",
+                                                            "desc": "Red móvil, señal completa",
+                                                            "b": "818 43 860 75"
+                                                          },
+                                                          {
+                                                            "cls": "android.widget.ImageView",
+                                                            "desc": "Tres barras de Wi-Fi",
+                                                            "b": "876 43 920 75"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "cls": "android.view.View",
+                                                        "id": "com.android.systemui:id\/battery",
+                                                        "b": "936 42 1016 76",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.view.View",
+                                                            "desc": "Batería cargando: 24%",
+                                                            "b": "936 42 999 76"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "windowId": 27,
+      "type": "APPLICATION",
+      "layer": 0,
+      "title": "Acme Driver",
+      "active": true,
+      "focused": true,
+      "package": "com.example.driver",
+      "bounds": "0 0 1080 2400",
+      "rootNull": false,
+      "nodeCount": 34,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 0 1080 2400",
+        "kids": [
+          {
+            "cls": "android.widget.LinearLayout",
+            "b": "0 0 1080 2400",
+            "kids": [
+              {
+                "cls": "android.widget.FrameLayout",
+                "b": "0 0 1080 2400",
+                "kids": [
+                  {
+                    "cls": "android.widget.LinearLayout",
+                    "id": "com.example.driver:id\/action_bar_root",
+                    "b": "0 0 1080 2400",
+                    "kids": [
+                      {
+                        "cls": "android.widget.FrameLayout",
+                        "id": "android:id\/content",
+                        "b": "0 0 1080 2400",
+                        "kids": [
+                          {
+                            "cls": "android.widget.FrameLayout",
+                            "id": "com.example.driver:id\/rootView",
+                            "b": "0 0 1080 2400",
+                            "kids": [
+                              {
+                                "cls": "android.view.ViewGroup",
+                                "b": "0 0 1080 2400",
+                                "kids": [
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "b": "0 0 1080 2400",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "b": "0 0 1080 2400",
+                                        "kids": [
+                                          {
+                                            "cls": "android.view.ViewGroup",
+                                            "id": "com.example.driver:id\/online_view_container",
+                                            "b": "0 0 1080 2400"
+                                          },
+                                          {
+                                            "cls": "android.widget.LinearLayout",
+                                            "b": "0 0 1080 2400",
+                                            "kids": [
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.example.driver:id\/system_banner_container",
+                                                "b": "0 0 1080 0",
+                                                "invisible": true
+                                              },
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.example.driver:id\/glide_container",
+                                                "b": "0 0 1080 2400",
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.widget.FrameLayout",
+                                                    "id": "com.example.driver:id\/glide_background_container",
+                                                    "b": "0 0 1080 2400",
+                                                    "kids": [
+                                                      {
+                                                        "cls": "android.view.ViewGroup",
+                                                        "id": "com.example.driver:id\/rxmap",
+                                                        "b": "0 0 1080 2400",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.view.ViewGroup",
+                                                            "id": "com.example.driver:id\/annotations",
+                                                            "b": "0 0 1080 2400"
+                                                          },
+                                                          {
+                                                            "cls": "android.widget.FrameLayout",
+                                                            "id": "com.example.driver:id\/map",
+                                                            "b": "0 0 1080 2400",
+                                                            "kids": [
+                                                              {
+                                                                "cls": "android.widget.FrameLayout",
+                                                                "b": "0 0 1080 2400",
+                                                                "click": true,
+                                                                "kids": [
+                                                                  {
+                                                                    "cls": "android.view.TextureView",
+                                                                    "b": "0 0 1080 2400"
+                                                                  },
+                                                                  {
+                                                                    "cls": "android.widget.FrameLayout",
+                                                                    "b": "0 0 1080 2400",
+                                                                    "kids": [
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "961 684 1056 856",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "961 684 1056 779",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.FrameLayout",
+                                                                                "id": "com.example.driver:id\/leading_custom_view",
+                                                                                "b": "988 684 1030 779",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.ImageView",
+                                                                                    "b": "988 684 1030 779"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "1003 777 1014 812"
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_anchor",
+                                                                            "b": "988 808 1030 850"
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "47 609 142 781",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "47 609 142 704",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.FrameLayout",
+                                                                                "id": "com.example.driver:id\/leading_custom_view",
+                                                                                "b": "74 609 116 704",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.ImageView",
+                                                                                    "b": "74 609 116 704"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "89 702 100 737"
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_anchor",
+                                                                            "b": "74 733 116 775"
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "cls": "android.widget.FrameLayout",
+                                            "id": "com.example.driver:id\/online_view",
+                                            "b": "0 0 1080 2400"
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cls": "android.view.View",
+            "id": "android:id\/navigationBarBackground",
+            "b": "0 2274 1080 2400",
+            "invisible": true
+          }
+        ]
+      }
+    }
+  ]
+}

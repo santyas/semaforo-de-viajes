@@ -1,0 +1,20 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+spike-lector/build/
+spike-lector/app/build/
+spike-lector/.gradle/
+spike-lector/local.properties
+*.apk
+.superpowers/
+.DS_Store
+spike-lector/capturas-sonda/
+__pycache__/
+# Capturas: nunca al repo (pesadas y con datos de terceros).
+*.jpg
+*.jpeg
+*.png
+*.webp

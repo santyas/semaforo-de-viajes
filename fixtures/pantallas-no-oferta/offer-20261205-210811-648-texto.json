@@ -1,0 +1,1357 @@
+{
+  "capturedAt": 1796515691649,
+  "forced": false,
+  "reason": "texto",
+  "sdk": 37,
+  "allTexts": [
+    "En uso: ubicación.",
+    "SONDA · 24",
+    "Atrás",
+    "Botón de inicio",
+    "Recientes",
+    "21:08",
+    "21:08",
+    "Timbre en silencio",
+    "Red móvil, señal completa",
+    "Tres barras de Wi-Fi",
+    "Batería 24 por ciento",
+    "Queda un 24 % de batería en el teléfono. Considera la posibilidad de conectarlo a un cargador pronto.",
+    "Cómo realizar tu primer viaje",
+    "Conéctate en la app",
+    "Espera a recibir una solicitud de viaje (las horas pico aumentarán tus posibilidades)",
+    "Toca la solicitud de viaje para aceptarlo",
+    "Conectarse",
+    "Conocer más",
+    "Cerrar",
+    "+6.590 ARS",
+    "+3.540 ARS",
+    "+3.095 ARS",
+    "+2.260 ARS",
+    "+3.650 ARS",
+    "+1.990 ARS",
+    "+1.980 ARS",
+    "+1.650 ARS",
+    "+1.230 ARS",
+    "+1.735 ARS",
+    "+1.935 ARS",
+    "+950 ARS",
+    "+670 ARS",
+    "+790 ARS",
+    "1-2 min",
+    "1 min"
+  ],
+  "windows": [
+    {
+      "windowId": 21,
+      "type": "SYSTEM",
+      "layer": 4,
+      "active": false,
+      "focused": false,
+      "package": "com.android.systemui",
+      "bounds": "1027 0 1080 118",
+      "rootNull": false,
+      "nodeCount": 3,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 0 1080 136",
+        "kids": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/privacy_dot_top_right_container",
+            "desc": "En uso: ubicación.",
+            "b": "1027 0 1080 118",
+            "kids": [
+              {
+                "cls": "android.widget.ImageView",
+                "id": "com.android.systemui:id\/privacy_dot",
+                "b": "1027 51 1043 67"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "windowId": 32,
+      "type": "ACCESSIBILITY_OVERLAY",
+      "layer": 3,
+      "active": false,
+      "focused": false,
+      "package": "ar.viajes.probe",
+      "bounds": "849 260 1056 327",
+      "rootNull": false,
+      "nodeCount": 1,
+      "tree": {
+        "cls": "android.widget.TextView",
+        "text": "SONDA · 24",
+        "b": "849 260 1056 327",
+        "click": true
+      }
+    },
+    {
+      "windowId": 25,
+      "type": "SYSTEM",
+      "layer": 2,
+      "title": "Barra de navegación",
+      "active": false,
+      "focused": false,
+      "package": "com.google.android.apps.nexuslauncher",
+      "bounds": "0 2274 1080 2400",
+      "rootNull": false,
+      "nodeCount": 11,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 2274 1080 2400",
+        "kids": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.google.android.apps.nexuslauncher:id\/taskbar_container",
+            "b": "0 2274 1080 2400",
+            "kids": [
+              {
+                "cls": "android.view.View",
+                "id": "com.google.android.apps.nexuslauncher:id\/taskbar_scrim",
+                "b": "0 2274 1080 2400"
+              },
+              {
+                "cls": "android.widget.FrameLayout",
+                "id": "com.google.android.apps.nexuslauncher:id\/navbuttons_view",
+                "b": "0 2274 1080 2400",
+                "kids": [
+                  {
+                    "cls": "android.widget.FrameLayout",
+                    "id": "com.google.android.apps.nexuslauncher:id\/start_contextual_buttons",
+                    "b": "68 2274 162 2400"
+                  },
+                  {
+                    "cls": "android.widget.LinearLayout",
+                    "id": "com.google.android.apps.nexuslauncher:id\/end_nav_buttons",
+                    "b": "162 2274 917 2400",
+                    "kids": [
+                      {
+                        "cls": "android.widget.ImageView",
+                        "id": "com.google.android.apps.nexuslauncher:id\/back",
+                        "desc": "Atrás",
+                        "b": "164 2279 352 2395",
+                        "click": true
+                      },
+                      {
+                        "cls": "android.widget.ImageView",
+                        "id": "com.google.android.apps.nexuslauncher:id\/home",
+                        "desc": "Botón de inicio",
+                        "b": "434 2279 644 2395",
+                        "click": true
+                      },
+                      {
+                        "cls": "android.widget.ImageView",
+                        "id": "com.google.android.apps.nexuslauncher:id\/recent_apps",
+                        "desc": "Recientes",
+                        "b": "726 2279 914 2395",
+                        "click": true
+                      }
+                    ]
+                  },
+                  {
+                    "cls": "android.widget.FrameLayout",
+                    "id": "com.google.android.apps.nexuslauncher:id\/end_contextual_buttons",
+                    "b": "918 2274 1012 2400"
+                  }
+                ]
+              },
+              {
+                "cls": "android.widget.FrameLayout",
+                "id": "com.google.android.apps.nexuslauncher:id\/taskbar_bubbles_container",
+                "b": "0 2274 1080 2400"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "windowId": 22,
+      "type": "SYSTEM",
+      "layer": 1,
+      "active": false,
+      "focused": false,
+      "package": "com.android.systemui",
+      "bounds": "0 0 1080 118",
+      "rootNull": false,
+      "nodeCount": 29,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 0 1080 118",
+        "kids": [
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/status_bar_launch_animation_container",
+            "b": "0 0 1080 118"
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/container",
+            "b": "0 0 1080 118"
+          },
+          {
+            "cls": "android.widget.FrameLayout",
+            "id": "com.android.systemui:id\/status_bar_container",
+            "b": "0 0 1080 118",
+            "kids": [
+              {
+                "cls": "androidx.compose.ui.platform.ComposeView",
+                "b": "0 0 1080 118",
+                "kids": [
+                  {
+                    "cls": "android.view.View",
+                    "b": "0 0 1080 118",
+                    "kids": [
+                      {
+                        "cls": "androidx.compose.ui.viewinterop.ViewFactoryHolder",
+                        "b": "0 0 1080 118",
+                        "invisible": true,
+                        "kids": [
+                          {
+                            "cls": "android.widget.FrameLayout",
+                            "id": "com.android.systemui:id\/status_bar",
+                            "b": "0 0 1080 118",
+                            "kids": [
+                              {
+                                "cls": "android.widget.LinearLayout",
+                                "id": "com.android.systemui:id\/status_bar_contents",
+                                "b": "47 0 1027 118",
+                                "kids": [
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "id": "com.android.systemui:id\/status_bar_start_side_container",
+                                    "b": "47 1 459 118",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "id": "com.android.systemui:id\/status_bar_start_side_content",
+                                        "b": "47 1 165 118",
+                                        "kids": [
+                                          {
+                                            "cls": "android.widget.LinearLayout",
+                                            "id": "com.android.systemui:id\/status_bar_start_side_except_heads_up",
+                                            "b": "47 1 165 118",
+                                            "kids": [
+                                              {
+                                                "cls": "android.widget.TextView",
+                                                "id": "com.android.systemui:id\/clock",
+                                                "text": "21:08",
+                                                "desc": "21:08",
+                                                "b": "47 30 165 88"
+                                              },
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.android.systemui:id\/notification_icon_area",
+                                                "b": "165 1 165 118",
+                                                "invisible": true,
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.ViewGroup",
+                                                    "id": "com.android.systemui:id\/notificationIcons",
+                                                    "b": "165 1 165 118",
+                                                    "invisible": true
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "cls": "androidx.compose.ui.platform.ComposeView",
+                                                "b": "165 1 165 118",
+                                                "invisible": true,
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.View",
+                                                    "b": "165 1 165 1",
+                                                    "invisible": true
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "cls": "android.view.View",
+                                    "id": "com.android.systemui:id\/cutout_space_view",
+                                    "b": "459 1 604 118"
+                                  },
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "id": "com.android.systemui:id\/status_bar_end_side_container",
+                                    "b": "604 1 1016 118",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.LinearLayout",
+                                        "id": "com.android.systemui:id\/status_bar_end_side_content",
+                                        "b": "781 1 1016 118",
+                                        "kids": [
+                                          {
+                                            "cls": "androidx.compose.ui.platform.ComposeView",
+                                            "b": "781 42 1016 76",
+                                            "kids": [
+                                              {
+                                                "cls": "android.view.View",
+                                                "b": "781 42 1016 76",
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.View",
+                                                    "id": "com.android.systemui:id\/system_icons",
+                                                    "b": "781 42 1016 76",
+                                                    "kids": [
+                                                      {
+                                                        "cls": "android.view.View",
+                                                        "id": "com.android.systemui:id\/statusIcons",
+                                                        "b": "781 42 930 76",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.widget.ImageView",
+                                                            "desc": "Timbre en silencio",
+                                                            "b": "781 42 812 76"
+                                                          },
+                                                          {
+                                                            "cls": "android.view.View",
+                                                            "desc": "Red móvil, señal completa",
+                                                            "b": "828 43 870 75"
+                                                          },
+                                                          {
+                                                            "cls": "android.widget.ImageView",
+                                                            "desc": "Tres barras de Wi-Fi",
+                                                            "b": "886 43 930 75"
+                                                          }
+                                                        ]
+                                                      },
+                                                      {
+                                                        "cls": "android.view.View",
+                                                        "id": "com.android.systemui:id\/battery",
+                                                        "b": "946 42 1016 76",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.view.View",
+                                                            "desc": "Batería 24 por ciento",
+                                                            "b": "946 42 1009 76"
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "windowId": 66,
+      "type": "APPLICATION",
+      "layer": 0,
+      "title": "Acme Driver",
+      "active": true,
+      "focused": true,
+      "package": "com.example.driver",
+      "bounds": "0 0 1080 2400",
+      "rootNull": false,
+      "nodeCount": 149,
+      "tree": {
+        "cls": "android.widget.FrameLayout",
+        "b": "0 0 1080 2400",
+        "kids": [
+          {
+            "cls": "android.widget.LinearLayout",
+            "b": "0 0 1080 2400",
+            "kids": [
+              {
+                "cls": "android.widget.FrameLayout",
+                "b": "0 0 1080 2400",
+                "kids": [
+                  {
+                    "cls": "android.widget.LinearLayout",
+                    "id": "com.example.driver:id\/action_bar_root",
+                    "b": "0 0 1080 2400",
+                    "kids": [
+                      {
+                        "cls": "android.widget.FrameLayout",
+                        "id": "android:id\/content",
+                        "b": "0 0 1080 2400",
+                        "kids": [
+                          {
+                            "cls": "android.widget.FrameLayout",
+                            "id": "com.example.driver:id\/rootView",
+                            "b": "0 0 1080 2400",
+                            "kids": [
+                              {
+                                "cls": "android.view.ViewGroup",
+                                "b": "0 0 1080 2400",
+                                "kids": [
+                                  {
+                                    "cls": "android.widget.FrameLayout",
+                                    "b": "0 0 1080 2400",
+                                    "kids": [
+                                      {
+                                        "cls": "android.widget.FrameLayout",
+                                        "b": "0 0 1080 2400",
+                                        "kids": [
+                                          {
+                                            "cls": "android.view.ViewGroup",
+                                            "id": "com.example.driver:id\/online_view_container",
+                                            "b": "0 0 1080 2400"
+                                          },
+                                          {
+                                            "cls": "android.widget.LinearLayout",
+                                            "b": "0 0 1080 2400",
+                                            "kids": [
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.example.driver:id\/system_banner_container",
+                                                "b": "0 0 1080 382",
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.ViewGroup",
+                                                    "b": "0 0 1080 382",
+                                                    "click": true,
+                                                    "kids": [
+                                                      {
+                                                        "cls": "android.view.ViewGroup",
+                                                        "id": "com.example.driver:id\/ub__system_banner_container",
+                                                        "b": "21 0 1059 382",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.widget.FrameLayout",
+                                                            "id": "com.example.driver:id\/ub__system_banner_leading_icon_container",
+                                                            "b": "21 118 147 382",
+                                                            "kids": [
+                                                              {
+                                                                "cls": "android.widget.ImageView",
+                                                                "id": "com.example.driver:id\/ub__system_banner_leading_icon",
+                                                                "b": "57 223 110 276",
+                                                                "click": true
+                                                              }
+                                                            ]
+                                                          },
+                                                          {
+                                                            "cls": "android.widget.TextView",
+                                                            "id": "com.example.driver:id\/ub__system_banner_text",
+                                                            "text": "Queda un 24 % de batería en el teléfono. Considera la posibilidad de conectarlo a un cargador pronto.",
+                                                            "b": "168 160 912 340",
+                                                            "click": true
+                                                          },
+                                                          {
+                                                            "cls": "android.widget.Button",
+                                                            "id": "com.example.driver:id\/ub__system_banner_trailing_button",
+                                                            "b": "949 203 1043 297",
+                                                            "click": true
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "cls": "android.widget.FrameLayout",
+                                                "id": "com.example.driver:id\/glide_container",
+                                                "b": "0 382 1080 2400",
+                                                "kids": [
+                                                  {
+                                                    "cls": "android.view.ViewGroup",
+                                                    "b": "0 382 1080 2400",
+                                                    "kids": [
+                                                      {
+                                                        "cls": "android.widget.FrameLayout",
+                                                        "b": "0 382 1080 2274",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.view.ViewGroup",
+                                                            "b": "0 382 1080 2274",
+                                                            "kids": [
+                                                              {
+                                                                "cls": "androidx.viewpager.widget.ViewPager",
+                                                                "id": "com.example.driver:id\/learning_hub_topic_view_pager",
+                                                                "b": "0 382 1080 2274",
+                                                                "kids": [
+                                                                  {
+                                                                    "cls": "android.widget.LinearLayout",
+                                                                    "b": "0 382 1080 2274",
+                                                                    "kids": [
+                                                                      {
+                                                                        "cls": "androidx.recyclerview.widget.RecyclerView",
+                                                                        "id": "com.example.driver:id\/vertical_scrolling_recycler_view",
+                                                                        "b": "0 382 1080 1893",
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.widget.FrameLayout",
+                                                                            "b": "0 382 1080 1130",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.ImageView",
+                                                                                "id": "com.example.driver:id\/image_view",
+                                                                                "b": "0 382 1080 1130"
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.widget.TextView",
+                                                                            "text": "Cómo realizar tu primer viaje",
+                                                                            "b": "42 1214 1038 1324"
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/constraint_parent",
+                                                                            "b": "0 1366 1080 1576",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.ImageView",
+                                                                                "id": "com.example.driver:id\/image_view",
+                                                                                "b": "42 1366 210 1534"
+                                                                              },
+                                                                              {
+                                                                                "cls": "android.widget.TextView",
+                                                                                "id": "com.example.driver:id\/title",
+                                                                                "text": "Conéctate en la app",
+                                                                                "b": "252 1415 1038 1485"
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/constraint_parent",
+                                                                            "b": "0 1576 1080 1808",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.ImageView",
+                                                                                "id": "com.example.driver:id\/image_view",
+                                                                                "b": "42 1587 210 1755"
+                                                                              },
+                                                                              {
+                                                                                "cls": "android.widget.TextView",
+                                                                                "id": "com.example.driver:id\/title",
+                                                                                "text": "Espera a recibir una solicitud de viaje (las horas pico aumentarán tus posibilidades)",
+                                                                                "b": "252 1576 1038 1766"
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/constraint_parent",
+                                                                            "b": "0 1808 1080 1893",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.ImageView",
+                                                                                "id": "com.example.driver:id\/image_view",
+                                                                                "b": "42 1808 210 1893"
+                                                                              },
+                                                                              {
+                                                                                "cls": "android.widget.TextView",
+                                                                                "id": "com.example.driver:id\/title",
+                                                                                "text": "Toca la solicitud de viaje para aceptarlo",
+                                                                                "b": "252 1827 1038 1893"
+                                                                              }
+                                                                            ]
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "id": "com.example.driver:id\/sticky_cta_container",
+                                                                        "b": "0 1893 1080 2274",
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "b": "0 1893 1080 1896"
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.widget.LinearLayout",
+                                                                            "b": "0 1917 1080 2253",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.Button",
+                                                                                "id": "com.example.driver:id\/primary_sticky_cta_button",
+                                                                                "text": "Conectarse",
+                                                                                "b": "42 1917 1038 2064",
+                                                                                "click": true
+                                                                              },
+                                                                              {
+                                                                                "cls": "android.widget.Button",
+                                                                                "id": "com.example.driver:id\/secondary_sticky_cta_button",
+                                                                                "text": "Conocer más",
+                                                                                "b": "42 2085 1038 2232",
+                                                                                "click": true
+                                                                              }
+                                                                            ]
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "cls": "com.google.android.material.floatingactionbutton.FloatingActionButton",
+                                                                "id": "com.example.driver:id\/learning_hub_carousel_close_button",
+                                                                "desc": "Cerrar",
+                                                                "b": "42 424 147 529",
+                                                                "click": true
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  {
+                                                    "cls": "android.widget.FrameLayout",
+                                                    "id": "com.example.driver:id\/glide_background_container",
+                                                    "b": "0 382 1080 2400",
+                                                    "kids": [
+                                                      {
+                                                        "cls": "android.view.ViewGroup",
+                                                        "id": "com.example.driver:id\/rxmap",
+                                                        "b": "0 382 1080 2400",
+                                                        "kids": [
+                                                          {
+                                                            "cls": "android.view.ViewGroup",
+                                                            "id": "com.example.driver:id\/annotations",
+                                                            "b": "0 382 1080 2400"
+                                                          },
+                                                          {
+                                                            "cls": "android.widget.FrameLayout",
+                                                            "id": "com.example.driver:id\/map",
+                                                            "b": "0 382 1080 2400",
+                                                            "kids": [
+                                                              {
+                                                                "cls": "android.widget.FrameLayout",
+                                                                "b": "0 382 1080 2400",
+                                                                "click": true,
+                                                                "kids": [
+                                                                  {
+                                                                    "cls": "android.view.TextureView",
+                                                                    "b": "0 382 1080 2400"
+                                                                  },
+                                                                  {
+                                                                    "cls": "android.widget.FrameLayout",
+                                                                    "b": "0 382 1080 2400",
+                                                                    "kids": [
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "888 1275 888 1275",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "0 728 -66 728",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "808 2022 808 2022",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "31 561 31 561",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "882 2359 882 2359",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "375 1758 375 1758",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "188 1954 188 1954",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "1128 1873 1080 1873",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "362 2032 362 2032",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "254 2428 254 2400",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "181 1144 181 1144",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "162 1556 162 1556",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "386 581 386 581",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "223 382 223 273",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "914 1672 914 1672",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.widget.LinearLayout",
+                                                                        "b": "630 1088 630 1088",
+                                                                        "invisible": true,
+                                                                        "click": true
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "486 1041 774 1136",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "486 1041 774 1136",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "518 1064 742 1114",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+6.590 ARS",
+                                                                                    "b": "518 1064 742 1114"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "625 1133 636 1133",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "745 1228 1032 1323",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "745 1228 1032 1323",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "777 1251 1000 1301",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+3.540 ARS",
+                                                                                    "b": "777 1251 1000 1301"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "883 1320 894 1320",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "232 1711 518 1806",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "232 1711 518 1806",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "264 1734 486 1784",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+3.095 ARS",
+                                                                                    "b": "264 1734 486 1784"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "370 1803 381 1803",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "38 1097 324 1192",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "38 1097 324 1192",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "70 1120 292 1170",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+2.260 ARS",
+                                                                                    "b": "70 1120 292 1170"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "176 1189 187 1189",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "771 1625 1057 1720",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "771 1625 1057 1720",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "803 1648 1025 1698",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+3.650 ARS",
+                                                                                    "b": "803 1648 1025 1698"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "909 1717 920 1717",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "986 1826 1080 1921",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "986 1826 1080 1921",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "1018 1849 1080 1899",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+1.990 ARS",
+                                                                                    "b": "1018 1849 1080 1899"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "1123 1918 1080 1918",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "20 1509 304 1604",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "20 1509 304 1604",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "52 1532 272 1582",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+1.980 ARS",
+                                                                                    "b": "52 1532 272 1582"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "157 1601 168 1601",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "82 382 365 321",
+                                                                        "invisible": true,
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "82 382 365 321",
+                                                                            "invisible": true,
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "114 382 333 299",
+                                                                                "invisible": true,
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+1.650 ARS",
+                                                                                    "b": "114 382 333 299",
+                                                                                    "invisible": true
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "218 382 229 318",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "246 534 527 629",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "246 534 527 629",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "278 557 495 607",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+1.230 ARS",
+                                                                                    "b": "278 557 495 607"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "381 626 392 626",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "48 1907 328 2002",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "48 1907 328 2002",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "80 1930 296 1980",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+1.735 ARS",
+                                                                                    "b": "80 1930 296 1980"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "183 1999 194 1999",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "222 1985 502 2080",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "222 1985 502 2080",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "254 2008 470 2058",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+1.935 ARS",
+                                                                                    "b": "254 2008 470 2058"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "357 2077 368 2077",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "0 681 61 776",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "0 681 61 776",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "0 704 29 754",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+950 ARS",
+                                                                                    "b": "0 704 29 754"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "0 773 -60 773",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "128 2381 380 2400",
+                                                                        "invisible": true,
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "128 2381 380 2400",
+                                                                            "invisible": true,
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "160 2404 348 2400",
+                                                                                "invisible": true,
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+670 ARS",
+                                                                                    "b": "160 2404 348 2400",
+                                                                                    "invisible": true
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "249 2473 260 2400",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "0 514 157 609",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "0 514 157 609",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "0 537 125 587",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "+790 ARS",
+                                                                                    "b": "0 537 125 587"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "26 606 37 606",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "700 1991 916 2054",
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "700 1991 916 2054",
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.ImageView",
+                                                                                "id": "com.example.driver:id\/leading_icon",
+                                                                                "b": "716 2007 748 2039"
+                                                                              },
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "769 2001 900 2045",
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "1-2 min",
+                                                                                    "b": "769 2001 900 2045"
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "803 2051 814 2051",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      },
+                                                                      {
+                                                                        "cls": "android.view.ViewGroup",
+                                                                        "id": "com.example.driver:id\/map_marker",
+                                                                        "b": "793 2328 972 2391",
+                                                                        "invisible": true,
+                                                                        "click": true,
+                                                                        "kids": [
+                                                                          {
+                                                                            "cls": "android.view.ViewGroup",
+                                                                            "id": "com.example.driver:id\/map_marker_pin_head",
+                                                                            "b": "793 2328 972 2391",
+                                                                            "invisible": true,
+                                                                            "kids": [
+                                                                              {
+                                                                                "cls": "android.widget.ImageView",
+                                                                                "id": "com.example.driver:id\/leading_icon",
+                                                                                "b": "809 2344 841 2376",
+                                                                                "invisible": true
+                                                                              },
+                                                                              {
+                                                                                "cls": "android.widget.LinearLayout",
+                                                                                "id": "com.example.driver:id\/text_container",
+                                                                                "b": "862 2338 956 2382",
+                                                                                "invisible": true,
+                                                                                "kids": [
+                                                                                  {
+                                                                                    "cls": "android.widget.TextView",
+                                                                                    "id": "com.example.driver:id\/map_marker_title",
+                                                                                    "text": "1 min",
+                                                                                    "b": "862 2338 956 2382",
+                                                                                    "invisible": true
+                                                                                  }
+                                                                                ]
+                                                                              }
+                                                                            ]
+                                                                          },
+                                                                          {
+                                                                            "cls": "android.view.View",
+                                                                            "id": "com.example.driver:id\/map_marker_needle_view",
+                                                                            "b": "877 2388 888 2388",
+                                                                            "invisible": true
+                                                                          }
+                                                                        ]
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "cls": "android.view.View",
+            "id": "android:id\/navigationBarBackground",
+            "b": "0 2274 1080 2400",
+            "invisible": true
+          }
+        ]
+      }
+    }
+  ]
+}
