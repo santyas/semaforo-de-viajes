@@ -1,0 +1,14 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.{kt,kts}]
+indent_size = 4
+# Estilo de Android Studio: más cercano a cómo está escrito el código que ktlint_official.
+ktlint_code_style = android_studio
+max_line_length = 120
+# Compose: las funciones @Composable empiezan con mayúscula.
+ktlint_function_naming_ignore_when_annotated_with = Composable
