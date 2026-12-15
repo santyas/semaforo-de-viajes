@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    groups:
+      # Un solo PR por semana con todas las versiones menores y parches.
+      gradle-menores:
+        update-types: [minor, patch]
+    ignore:
+      # 0.7+ está hecha para otra API de ktlint: con ktlint 1.x se ignora sin avisar.
+      - dependency-name: io.nlopez.compose.rules:ktlint
+        versions: [">= 0.7.0"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
