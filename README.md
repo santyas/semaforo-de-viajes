@@ -1,5 +1,7 @@
 # Semáforo de viajes
 
+[![CI](https://github.com/santyas/semaforo-de-viajes/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/santyas/semaforo-de-viajes/actions/workflows/ci.yml)
+
 App Android que mira las ofertas de tu app de viajes (la del conductor) mientras manejás y muestra un
 globito flotante: 🟢 conviene, 🟡 dudosa, 🔴 no conviene, con el motivo. **Nunca toca ni acepta nada
 en la app de viajes** y no guarda capturas: cada pantalla se lee en memoria y se descarta.
@@ -74,3 +76,25 @@ herramientas de accesibilidad, y el semáforo deja de funcionar.
    `LiveCorpusTest`: cada lectura tiene que dar ese valor o marcarse como dudosa, nunca otro.
 5. Si una lectura sale mal, corregí el parser en `:core` con su test antes de seguir.
 
+## CI
+
+Cada pull request y cada push a `main` o `develop` corre en GitHub Actions
+([`ci.yml`](.github/workflows/ci.yml)):
+
+- **ktlint** (con las reglas de Compose): estilo de Kotlin. Lo que ya existía quedó en
+  `*/ktlint-baseline.xml`; el código nuevo tiene que pasar limpio.
+- **Tests de `:core`**: parser, reglas y sesión, con el corpus de OCR real anonimizado.
+- **Android Lint** de `:app`.
+- **APK debug**: se compila y queda para descargar como artifact, junto con los reportes. En CI no
+  hay `local.properties`, así que ese APK usa la app ficticia: sirve para verificar el build, no para usar.
+
+Las ramas van por PR a `develop` y de `develop` a `main`; `main` solo acepta cambios con el CI en verde.
+Dependabot propone una vez por semana las actualizaciones de Gradle y de las actions.
+
+Para correr lo mismo en tu compu:
+
+```bash
+./gradlew ktlintCheck :core:test :app:lintDebug :app:assembleDebug
+```
+
+`./gradlew ktlintFormat` corrige solo lo que se puede corregir automáticamente.
