@@ -35,8 +35,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # --continue: si falla un paso, igual corren los demás y salen todos los reportes.
+      # assembleRelease compila con R8: si una librería pierde clases al minificar, falla acá y no en el teléfono.
       - name: Build y verificaciones
-        run: ./gradlew ktlintCheck :core:test :app:lintDebug :app:assembleDebug --continue
+        run: ./gradlew ktlintCheck :core:test :app:lintDebug :app:assembleDebug :app:assembleRelease --continue
 
       - name: Subir reportes
         if: always()
@@ -58,3 +59,40 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+  # Benchmark corto del parser y las reglas. Los runners compartidos son ruidosos: sirve para ver
+  # saltos grandes (x2, x10), no diferencias finas. No bloquea el merge.
+  benchmark:
+    name: Benchmark del parser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Benchmark
+        run: ./gradlew :core:ciBenchmark
+
+      - name: Resumen
+        run: |
+          f=$(ls core/build/reports/benchmarks/ci/*/benchmark.json | head -1)
+          {
+            echo "| Benchmark | µs/op | ± |"
+            echo "|---|---|---|"
+            jq -r '.[] | "| \(.benchmark | split(".") | last) | \(.primaryMetric.score | . * 10 | round / 10) | \(.primaryMetric.scoreError | . * 10 | round / 10) |"' "$f"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir resultados
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: benchmark
+          path: core/build/reports/benchmarks/
+          retention-days: 30

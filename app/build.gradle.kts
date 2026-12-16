@@ -37,7 +37,20 @@ android {
     }
 
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            // R8: achica y optimiza el código y saca recursos sin usar. ML Kit, kotlinx.serialization,
+            // coroutines y Compose traen sus propias reglas; las del proyecto están en proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        // Igual que release (R8, sin logs de debug) pero firmado con la clave de debug y perfilable desde adb:
+        // es el que se instala para medir con Perfetto. Ver docs/performance.md.
+        create("perf") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
+        }
     }
 
     compileOptions {
@@ -55,6 +68,15 @@ kotlin {
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
+// Reportes de estabilidad y métricas del compilador de Compose, solo si se piden:
+// ./gradlew :app:assembleRelease -PcomposeReports  →  app/build/compose_reports y compose_metrics.
+if (providers.gradleProperty("composeReports").isPresent) {
+    composeCompiler {
+        reportsDestination.set(layout.buildDirectory.dir("compose_reports"))
+        metricsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+    }
+}
+
 dependencies {
     ktlintRuleset(libs.compose.rules.ktlint)
     implementation(project(":core"))
@@ -70,6 +92,11 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.coroutines.play.services)
     implementation(libs.mlkit.text)
+    implementation(libs.androidx.tracing)
+
+    // LeakCanary solo en debug y solo si se pide (-Pleakcanary): cuando encuentra algo vuelca la memoria y la app
+    // se congela unos segundos, y el debug es el que se usa manejando. Ver docs/performance.md.
+    if (providers.gradleProperty("leakcanary").isPresent) debugImplementation(libs.leakcanary.android)
 
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.runner)

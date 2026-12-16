@@ -87,6 +87,9 @@ Cada pull request y cada push a `main` o `develop` corre en GitHub Actions
 - **Android Lint** de `:app`.
 - **APK debug**: se compila y queda para descargar como artifact, junto con los reportes. En CI no
   hay `local.properties`, así que ese APK usa la app ficticia: sirve para verificar el build, no para usar.
+- **APK release con R8**: se compila para detectar a tiempo si algo se rompe al minificar.
+- **Benchmark del parser** (job aparte, no bloquea): una corrida corta de `:core:ciBenchmark`, con la
+  tabla en el resumen del job.
 
 Las ramas van por PR a `develop` y de `develop` a `main`; `main` solo acepta cambios con el CI en verde.
 Dependabot propone una vez por semana las actualizaciones de Gradle y de las actions.
@@ -94,7 +97,12 @@ Dependabot propone una vez por semana las actualizaciones de Gradle y de las act
 Para correr lo mismo en tu compu:
 
 ```bash
-./gradlew ktlintCheck :core:test :app:lintDebug :app:assembleDebug
+./gradlew ktlintCheck :core:test :app:lintDebug :app:assembleDebug :app:assembleRelease
 ```
 
 `./gradlew ktlintFormat` corrige solo lo que se puede corregir automáticamente.
+
+## Performance
+
+Cómo medir cada tramo de una lectura con Perfetto en el teléfono, el benchmark del parser, el tamaño del
+APK con R8, LeakCanary y los reportes de Compose: [`docs/performance.md`](docs/performance.md).
