@@ -55,6 +55,15 @@ kotlin {
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
+// Reportes de estabilidad y métricas del compilador de Compose, solo si se piden:
+// ./gradlew :app:assembleRelease -PcomposeReports  →  app/build/compose_reports y compose_metrics.
+if (providers.gradleProperty("composeReports").isPresent) {
+    composeCompiler {
+        reportsDestination.set(layout.buildDirectory.dir("compose_reports"))
+        metricsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+    }
+}
+
 dependencies {
     ktlintRuleset(libs.compose.rules.ktlint)
     implementation(project(":core"))
@@ -71,6 +80,10 @@ dependencies {
     implementation(libs.coroutines.play.services)
     implementation(libs.mlkit.text)
     implementation(libs.androidx.tracing)
+
+    // LeakCanary solo en debug y solo si se pide (-Pleakcanary): cuando encuentra algo vuelca la memoria y la app
+    // se congela unos segundos, y el debug es el que se usa manejando. Ver docs/performance.md.
+    if (providers.gradleProperty("leakcanary").isPresent) debugImplementation(libs.leakcanary.android)
 
     androidTestImplementation(libs.androidx.test.junit)
     androidTestImplementation(libs.androidx.test.runner)
