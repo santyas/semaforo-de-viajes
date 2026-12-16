@@ -93,6 +93,7 @@ class SemaforoService : AccessibilityService() {
     override fun onDestroy() {
         main.removeCallbacksAndMessages(null)
         scope.cancel()
+        reader.close()
         if (::overlay.isInitialized) overlay.remove()
         super.onDestroy()
     }

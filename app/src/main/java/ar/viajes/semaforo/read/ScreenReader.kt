@@ -13,7 +13,7 @@ import kotlinx.coroutines.tasks.await
 import kotlin.coroutines.resume
 
 /** Captura la pantalla (solo en memoria) y la convierte en líneas de texto con ML Kit. */
-class ScreenReader {
+class ScreenReader : AutoCloseable {
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
     suspend fun recognize(bitmap: Bitmap): List<OcrLine> {
@@ -22,6 +22,9 @@ class ScreenReader {
             OcrLine(it.text, it.boundingBox?.top ?: 0, it.boundingBox?.left ?: 0)
         }
     }
+
+    /** Libera el modelo de ML Kit; se llama cuando el servicio se destruye. */
+    override fun close() = recognizer.close()
 
     /**
      * Captura la ventana de la app de viajes (API 34+, excluye nuestro overlay) o, si no se puede, la pantalla completa.
@@ -32,10 +35,13 @@ class ScreenReader {
             val callback = object : AccessibilityService.TakeScreenshotCallback {
                 override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
                     val buffer = result.hardwareBuffer
-                    val bitmap = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace)
-                        ?.copy(Bitmap.Config.ARGB_8888, false)
+                    val hardware = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace)
+                    val bitmap = hardware?.copy(Bitmap.Config.ARGB_8888, false)
+                    // La copia es lo único que se usa: la memoria gráfica de la captura se libera ya, no cuando pase el GC.
+                    hardware?.recycle()
                     buffer.close()
-                    cont.resume(bitmap)
+                    // Si la lectura se canceló mientras tanto, la copia se libera acá.
+                    cont.resume(bitmap) { _, unused, _ -> unused?.recycle() }
                 }
 
                 override fun onFailure(errorCode: Int) = cont.resume(null)
