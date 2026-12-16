@@ -1,0 +1,158 @@
+# Performance
+
+Primero se mide y después se cambia. Este documento tiene solo números medidos, con cómo y dónde se
+midieron. Lo que todavía no se midió figura como **pendiente**: no hay estimaciones.
+
+## El camino de una oferta
+
+```
+evento de accesibilidad ─(espera 250 ms; máx. 1 s)→ pantalla → captura → OCR → parseo → reglas → globo
+```
+
+La espera inicial es a propósito (`Debounce`): junta las ráfagas de eventos de la app de viajes para leer
+una sola vez. Mientras la tarjeta sigue en pantalla se vuelve a leer cada 1 s. Cada tramo tiene su
+sección de traza (`androidx.tracing`), que se ve en Perfetto:
+
+| Sección | Qué incluye | Hilo |
+|---|---|---|
+| `Semaforo:pantalla` | recorrer las ventanas (hasta 3000 nodos) y clasificar la pantalla | principal |
+| `Semaforo:lectura` | la lectura completa, de la captura al globo (asíncrona) | varios |
+| `Semaforo:captura` | captura de la ventana y copia del bitmap (asíncrona) | principal |
+| `Semaforo:ocr` | ML Kit sobre la captura (asíncrona) | ML Kit |
+| `Semaforo:parseo` | `parseOffer` | `Dispatchers.Default` |
+| `Semaforo:reglas` | `OfferSession.onRead` (incluye `evaluate`) | principal |
+| `Semaforo:globo` | redibujar el globito | principal |
+
+## Cómo medir en el teléfono (Pixel 7a)
+
+1. Instalá el build `perf`. Es igual a release (R8, sin logs de debug), pero firmado con la clave de debug
+   y perfilable desde adb. El debug no sirve para medir: es más lento y además loguea todo el OCR.
+   ```bash
+   ./gradlew :app:installPerf
+   adb shell settings put secure enabled_accessibility_services '""'
+   adb shell settings put secure enabled_accessibility_services ar.viajes.semaforo/.service.SemaforoService
+   ```
+   El build `perf` reemplaza al debug (misma firma). Para volver: `./gradlew :app:installDebug` y
+   reactivar el servicio igual.
+2. Grabá una traza mientras llegan ofertas (por defecto 120 s):
+   ```bash
+   tools/trazar.sh 300 ~/trazas
+   ```
+   La configuración está en [`tools/perfetto-semaforo.pbtx`](../tools/perfetto-semaforo.pbtx). La traza
+   queda en la Mac y no contiene imágenes.
+3. Mirá los números:
+   - Con [`trace_processor`](https://perfetto.dev/docs/analysis/trace-processor) instalado, el script
+     imprime veces, mínimo, promedio y máximo de cada sección.
+   - Si no, abrí la traza en [ui.perfetto.dev](https://ui.perfetto.dev), buscá `Semaforo:` y en
+     "Query (SQL)" corré la misma consulta que está al final de `tools/trazar.sh`.
+
+## Resultados
+
+### Tramos en el teléfono: **pendiente**
+
+Falta grabar la traza en el Pixel 7a con ofertas reales. En el emulador (Android 17) se verificó que el
+build `perf` instala, que el servicio conecta y que la sección `Semaforo:pantalla` aparece en la traza.
+Ahí no hay ofertas, así que no hay números de OCR ni de captura, y los del emulador tampoco servirían
+para el teléfono.
+
+### Parser y reglas (JVM)
+
+`./gradlew :core:benchmark`: kotlinx-benchmark 0.5.0 (JMH), 5 calentamientos y 10 iteraciones de 1 s.
+Corre sobre las 96 lecturas reales de ML Kit del corpus de tests (`ocr-corpus` y `ocr-real`), que son
+96 ofertas. Medido en una Mac con Apple M1 Pro y JBR 21, el 16/12/2026.
+
+| Benchmark | Por operación (corpus completo) | Por lectura u oferta |
+|---|---|---|
+| `parseCorpus` (96 lecturas) | 6304,5 ± 1130,6 µs | ≈ 66 µs |
+| `evaluateCorpus` (96 ofertas) | 753,9 ± 89,5 µs | ≈ 7,9 µs |
+
+Los dos son micro o milisegundos dentro de una lectura que repite cada 1 s. Cuánto valen en el teléfono
+(ART en vez de la JVM) lo va a decir `Semaforo:parseo` en la traza. En CI corre una versión corta
+(`:core:ciBenchmark`, job "Benchmark del parser"): sirve para detectar saltos grandes, no diferencias
+finas, porque los runners compartidos tienen mucho ruido.
+
+### Tamaño del APK (R8)
+
+Release sin firmar, medido el 16/12/2026:
+
+| | Sin R8 | Con R8 + recursos | Diferencia |
+|---|---|---|---|
+| APK | 71.269.909 B (68,0 MiB) | 46.339.659 B (44,2 MiB) | −34,9 % |
+| Código (dex) | 26,44 MiB | 3,09 MiB | −88 % |
+| Recursos y otros | 0,96 MiB | 0,54 MiB | −44 % |
+| Librerías nativas de ML Kit (4 ABI) | 39,19 MiB | 39,19 MiB | — |
+| Modelos de ML Kit (assets) | 1,22 MiB | 1,22 MiB | — |
+
+Ahora lo que más pesa son las librerías nativas del OCR, una por arquitectura: arm64-v8a 10,57 MiB,
+x86_64 11,10, x86 11,04 y armeabi-v7a 6,48. Un teléfono solo usa una. Dejar solo arm64-v8a ahorraría
+unos 28,6 MiB, pero es una decisión pendiente: el APK dejaría de instalarse en emuladores x86 y en
+teléfonos de 32 bits.
+
+No hizo falta ninguna regla propia para que la app funcione con R8: ML Kit, kotlinx.serialization,
+coroutines y Compose traen las suyas. Por eso [`proguard-rules.pro`](../app/proguard-rules.pro) solo
+conserva los números de línea de los errores. En el emulador, con R8, funcionó todo esto:
+- La app abre y las reglas se guardan (serialización).
+- El servicio conecta y crea el lector de ML Kit.
+- El globo se dibuja.
+
+El OCR con R8 sobre una oferta real queda **pendiente** de probar en el teléfono con el build `perf`.
+El CI compila release en cada PR, así que si falta una clase al minificar falla ahí.
+
+### Compose
+
+`./gradlew :app:assembleRelease -PcomposeReports` deja los reportes en `app/build/compose_reports` y
+`compose_metrics`. Con strong skipping activado (lo normal en Kotlin 2.2):
+
+- **Composables:** 71 en total y 54 se pueden saltear. Lo son las 13 funciones con nombre; las 17 que no
+  se saltean son lambdas.
+- **Parámetros inestables:** 19 de 1327, como `RuleConfig` (viene de `:core`, que no usa el compilador
+  de Compose) y `SettingsRepository`. Con strong skipping se comparan por instancia, así que no fuerzan
+  recomposiciones.
+
+La UI de Compose es la de configuración y no participa del camino de las ofertas: el globito usa Views.
+No hay nada que optimizar acá.
+
+## Memoria y ciclo de vida
+
+### LeakCanary
+
+Solo en debug y solo si se pide, porque cuando detecta algo vuelca la memoria y la app se congela unos
+segundos (y el debug es el que se usa manejando):
+
+```bash
+./gradlew :app:installDebug -Pleakcanary
+```
+
+Hay un falso positivo esperado: al cerrar el globito (arrastrarlo a la ✕), su vista queda guardada a
+propósito para volver a mostrarla, y LeakCanary la reporta como vista retenida.
+
+### Revisión (16/12/2026)
+
+Corregido:
+- **Captura:** se liberaba solo con el GC. Ahora el bitmap de hardware de cada captura (unos 10 MB de
+  memoria gráfica a la resolución del Pixel 7a) se libera en cuanto se copia.
+- **Lectura cancelada:** si la captura llegaba después de cancelar la lectura, la copia se perdía sin
+  liberar. Ahora se libera.
+- **Reconocedor de ML Kit:** nunca se cerraba. Ahora se cierra cuando el servicio se destruye.
+
+Revisado y bien:
+- Las coroutines se cancelan con el `scope` en `onDestroy`.
+- Los callbacks del `Handler` se sacan todos.
+- El overlay y la ✕ se quitan del `WindowManager`.
+- Las preferencias usan el contexto de la aplicación.
+- La copia de cada captura se recicla después del OCR.
+
+Observado, sin cambiar hasta medirlo:
+- **`Semaforo:pantalla` corre en el hilo principal.** Recorre hasta 3000 nodos de accesibilidad, y cada
+  uno es una llamada entre procesos. La traza va a decir cuánto tarda.
+- **`targetWindowId()` vuelve a pedir las ventanas en cada lectura**, aunque `pantalla` ya las acababa
+  de recorrer.
+- **Los nodos de accesibilidad no se reciclan.** Desde Android 13 no hace falta; en Android 11 y 12
+  (minSdk 30) sí. El Pixel 7a no está afectado.
+
+## Macrobenchmark y Baseline Profile: no por ahora
+
+Lo que importa medir es el servicio de accesibilidad reaccionando a otra app. Macrobenchmark solo podría
+medir el arranque de la pantalla de configuración, que se abre pocas veces, y un generador de Baseline
+Profile no puede recorrer el camino de las ofertas sin la app de viajes. Si alguna vez el arranque de la
+configuración importa, se suma.
