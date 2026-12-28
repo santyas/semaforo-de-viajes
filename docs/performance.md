@@ -48,12 +48,26 @@ sección de traza (`androidx.tracing`), que se ve en Perfetto:
 
 ## Resultados
 
-### Tramos en el teléfono: **pendiente**
+### Tramos en el teléfono
 
-Falta grabar la traza en el Pixel 7a con ofertas reales. En el emulador (Android 17) se verificó que el
-build `perf` instala, que el servicio conecta y que la sección `Semaforo:pantalla` aparece en la traza.
-Ahí no hay ofertas, así que no hay números de OCR ni de captura, y los del emulador tampoco servirían
-para el teléfono.
+Pixel 7a con el build `perf`, el 28/12/2026. Traza de 10 minutos grabada en segundo plano
+(`perfetto --background`) y con el teléfono desenchufado: 66 lecturas en 6 tandas. Tiempos en ms:
+
+| Sección | Veces | Mín. | Mediana | p95 | Máx. |
+|---|---|---|---|---|---|
+| `Semaforo:lectura` (de la captura al globo) | 66 | 467,8 | 573,4 | 743,1 | 842,3 |
+| `Semaforo:pantalla` | 126 | 38,3 | **545,4** | 708,9 | 771,7 |
+| `Semaforo:ocr` | 66 | 392,5 | 478,0 | 644,6 | 753,1 |
+| `Semaforo:captura` | 66 | 54,4 | 80,8 | 98,3 | 107,2 |
+| `Semaforo:parseo` | 66 | 0,5 | 3,3 | 5,8 | 10,2 |
+| `Semaforo:globo` | 25 | 0,2 | 1,2 | 2,7 | 8,3 |
+| `Semaforo:reglas` | 66 | 0,0 | 0,4 | 1,2 | 6,2 |
+
+- **Primer globo de cada tanda:** entre 692 y 875 ms desde que empieza `pantalla`. A eso se suma la espera
+  inicial de 250 ms, así que el resultado aparece alrededor de 1 s después del evento.
+- **El OCR es la mayor parte de cada lectura.** El parseo y las reglas no pesan.
+- **`pantalla` es lo que más conviene mejorar.** Bloquea el hilo principal alrededor de medio segundo por
+  vez, y sumó 59,5 s en los 10 minutos. En la primera lectura de cada tanda tardó menos (155 a 261 ms).
 
 ### Parser y reglas (JVM)
 
@@ -103,7 +117,8 @@ conserva los números de línea de los errores. En el emulador, con R8, funcion�
 - El servicio conecta y crea el lector de ML Kit.
 - El globo se dibuja.
 
-El OCR con R8 sobre una oferta real queda **pendiente** de probar en el teléfono con el build `perf`.
+En el Pixel 7a, con R8, las 66 lecturas de la traza completaron el OCR, el parseo y las reglas. Queda
+**pendiente** confirmar mirando el globo que los valores leídos coinciden con los de la oferta.
 El CI compila release en cada PR, así que si falta una clase al minificar falla ahí.
 
 ### Compose
@@ -150,9 +165,9 @@ Revisado y bien:
 - Las preferencias usan el contexto de la aplicación.
 - La copia de cada captura se recicla después del OCR.
 
-Observado, sin cambiar hasta medirlo:
-- **`Semaforo:pantalla` corre en el hilo principal.** Recorre hasta 3000 nodos de accesibilidad, y cada
-  uno es una llamada entre procesos. La traza va a decir cuánto tarda.
+Observado, sin cambiar todavía:
+- **`Semaforo:pantalla` corre en el hilo principal.** Recorre hasta 3000 nodos de accesibilidad de todas las
+  ventanas. Ya está medido: 545 ms de mediana en el Pixel 7a (ver "Tramos en el teléfono").
 - **`targetWindowId()` vuelve a pedir las ventanas en cada lectura**, aunque `pantalla` ya las acababa
   de recorrer.
 - **Los nodos de accesibilidad no se reciclan.** Desde Android 13 no hace falta; en Android 11 y 12
