@@ -47,6 +47,8 @@ herramientas de accesibilidad, y el semáforo deja de funcionar.
 
 ## Uso
 
+- El globito muestra el motivo principal, `$/km` y `$/h` (cada número en su color: verde si llega cómodo,
+  amarillo si está justo, rojo si no alcanza) y hasta dos motivos más.
 - **Tocá** el globito para ver todos los motivos; tocalo de nuevo para achicarlo.
 - **Arrastralo** para moverlo; recuerda dónde lo dejaste.
 - **Mantenelo presionado** para pausar o reanudar. También podés pausar desde **Inicio**.
