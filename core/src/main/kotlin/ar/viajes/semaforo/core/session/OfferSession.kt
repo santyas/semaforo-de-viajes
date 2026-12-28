@@ -37,7 +37,7 @@ class OfferSession(
     private var retries = 0
 
     fun onScreen(state: ScreenState, atMillis: Long): Next {
-        if (paused || state != ScreenState.OFFER_HIDDEN || activeCard != null) return Next.NONE
+        if (!needsScreen || state != ScreenState.OFFER_HIDDEN) return Next.NONE
         retries = FIRST_READ_RETRIES
         return Next.READ_NOW
     }
@@ -98,6 +98,9 @@ class OfferSession(
             before.priceArs == now.priceArs &&
             (now.trip == null || before.key.substringAfter("→") == now.key.substringAfter("→"))
     }
+
+    /** Si [onScreen] puede pedir algo. En pausa o con una tarjeta activa nunca, así que ni vale la pena mirar la pantalla. */
+    val needsScreen: Boolean get() = !paused && activeCard == null
 
     private companion object {
         const val CLOSE_AFTER_MISSES = 2

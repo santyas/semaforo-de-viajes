@@ -112,9 +112,9 @@ class SemaforoService : AccessibilityService() {
 
     private fun checkScreen() {
         debounce.fired()
-        if (config == null || session.paused) return
+        if (config == null || !session.needsScreen) return
         val next = trace("Semaforo:pantalla") {
-            val windows = snapshotWindows()
+            val windows = snapshotTargetWindows()
             val state = classify(windows, TARGET_APP)
             logScreen(state, windows)
             session.onScreen(state, System.currentTimeMillis())
@@ -127,10 +127,9 @@ class SemaforoService : AccessibilityService() {
     /** Solo en debug: cada cambio de lo que se ve de la app de viajes (estado, si está el mapa, textos), para diagnosticar ofertas no detectadas. */
     private fun logScreen(state: ScreenState, windows: List<WindowSnapshot>) {
         if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
-        val app = windows.filter { it.packageName == TARGET_APP.packageName }
-        val line = "PANTALLA $state " + app.joinToString(" | ") { w ->
+        val line = "PANTALLA $state " + windows.joinToString(" | ") { w ->
             val map = if (w.viewIds.any { it.endsWith("/rxmap") }) "mapa" else "sin-mapa"
-            "$map textos=${w.textCount} ${w.texts.take(12)}"
+            "$map textos=${w.textCount} ${w.texts}"
         }
         if (line == lastScreenLog) return
         lastScreenLog = line

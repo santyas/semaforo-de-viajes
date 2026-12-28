@@ -15,7 +15,7 @@ sección de traza (`androidx.tracing`), que se ve en Perfetto:
 
 | Sección | Qué incluye | Hilo |
 |---|---|---|
-| `Semaforo:pantalla` | recorrer las ventanas (hasta 3000 nodos) y clasificar la pantalla | principal |
+| `Semaforo:pantalla` | recorrer la ventana de la app de viajes y clasificar la pantalla | principal |
 | `Semaforo:lectura` | la lectura completa, de la captura al globo (asíncrona) | varios |
 | `Semaforo:captura` | captura de la ventana y copia del bitmap (asíncrona) | principal |
 | `Semaforo:ocr` | ML Kit sobre la captura (asíncrona) | ML Kit |
@@ -68,6 +68,30 @@ Pixel 7a con el build `perf`, el 28/12/2026. Traza de 10 minutos grabada en segu
 - **El OCR es la mayor parte de cada lectura.** El parseo y las reglas no pesan.
 - **`pantalla` es lo que más conviene mejorar.** Bloquea el hilo principal alrededor de medio segundo por
   vez, y sumó 59,5 s en los 10 minutos. En la primera lectura de cada tanda tardó menos (155 a 261 ms).
+
+### Revisión de la pantalla: recorrido corto
+
+La tabla anterior es de antes de este cambio. Para decidirlo se instaló una versión temporal que, en cada
+revisión, cronometraba las dos formas sobre la misma pantalla, con la caché de nodos vacía y rotando el orden.
+Pixel 7a, 28/12/2026, 101 revisiones, mediana y p95 en ms:
+
+| Pantalla | Revisiones | Recorrido completo | Recorrido corto |
+|---|---|---|---|
+| Con oferta | 30 | 167,0 (p95 255,1) | 132,2 (p95 173,6) |
+| Otra de la app de viajes | 31 | 597,1 (p95 754,1) | 227,7 (p95 305,2) |
+| Fuera de la app de viajes | 40 | 97,2 (p95 345,2) | 6,2 (p95 16,4) |
+
+Casi todo el tiempo se va en pedirle cada elemento a la app de viajes. Por eso ahora:
+- **Solo se recorre la ventana de la app de viajes**, no las del sistema ni la del launcher.
+- **Se corta al quinto texto:** con más de 4 a la vista ya no puede ser una oferta. Con una oferta se recorre
+  entera (34 elementos, o unos 50 con el cartel del radar), así que ahí la mejora es chica.
+- **No se mira la pantalla con una tarjeta en el globo:** manda la relectura de cada segundo y el resultado de
+  la revisión se descartaba siempre.
+
+Se probó además pedir los elementos en bloque (`FLAG_PREFETCH_DESCENDANTS_HYBRID`): con el recorrido corto no
+mejoró nada (133,4 ms con oferta, 239,7 en las otras pantallas).
+
+**Pendiente:** repetir la traza con el build `perf` y este cambio.
 
 ### Parser y reglas (JVM)
 
@@ -167,8 +191,8 @@ Revisado y bien:
 - La copia de cada captura se recicla después del OCR.
 
 Observado, sin cambiar todavía:
-- **`Semaforo:pantalla` corre en el hilo principal.** Recorre hasta 3000 nodos de accesibilidad de todas las
-  ventanas. Ya está medido: 545 ms de mediana en el Pixel 7a (ver "Tramos en el teléfono").
+- **`Semaforo:pantalla` corre en el hilo principal.** Con el recorrido corto sigue costando más de 100 ms por
+  vez con la app de viajes abierta (ver "Revisión de la pantalla").
 - **`targetWindowId()` vuelve a pedir las ventanas en cada lectura**, aunque `pantalla` ya las acababa
   de recorrer.
 - **Los nodos de accesibilidad no se reciclan.** Desde Android 13 no hace falta; en Android 11 y 12
