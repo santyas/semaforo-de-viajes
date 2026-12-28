@@ -117,8 +117,9 @@ conserva los números de línea de los errores. En el emulador, con R8, funcion�
 - El servicio conecta y crea el lector de ML Kit.
 - El globo se dibuja.
 
-En el Pixel 7a, con R8, las 66 lecturas de la traza completaron el OCR, el parseo y las reglas. Queda
-**pendiente** confirmar mirando el globo que los valores leídos coinciden con los de la oferta.
+En el Pixel 7a, con R8, las 66 lecturas de la traza completaron el OCR, el parseo y las reglas. En 3
+ofertas reales comparadas a mano, el $/km, el puntaje y los viajes del globo coincidieron con los de la
+tarjeta, y el $/h con el cálculo a partir del precio y los minutos.
 El CI compila release en cada PR, así que si falta una clase al minificar falla ahí.
 
 ### Compose
