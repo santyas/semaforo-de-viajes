@@ -33,11 +33,16 @@ fun parseOffer(lines: List<OcrLine>, target: TargetApp): ParseResult {
         .sortedWith(compareBy({ it.top }, { it.left }))
     val texts = sorted.map { it.text }
 
-    val button = texts.indexOfLast { it.lowercase() in BUTTONS }
-    if (button < 0) return ParseResult.NotAnOffer("sin botón Aceptar/Me interesa")
-    val price = (0 until button).firstOrNull { PRICE_LINE.matches(texts[it]) }
+    fun isButton(i: Int) = texts[i].lowercase() in BUTTONS
+    if (texts.indices.none(::isButton)) return ParseResult.NotAnOffer("sin botón Aceptar/Me interesa")
+    // La lista del radar muestra varias tarjetas. Se lee una sola: el primer botón con un precio arriba y el precio
+    // más cercano a ese botón. Así los datos de una tarjeta nunca completan los de otra.
+    val firstPrice = texts.indexOfFirst { PRICE_LINE.matches(it) }
+    val button = texts.indices.firstOrNull { firstPrice in 0 until it && isButton(it) }
         ?: return ParseResult.NotAnOffer("sin línea de precio")
-    val product = (price downTo 0).firstOrNull { productPattern.containsMatchIn(texts[it]) }
+    val price = (button downTo 0).first { PRICE_LINE.matches(texts[it]) }
+    val product = (price - 1 downTo 0).takeWhile { !isButton(it) && !PRICE_LINE.matches(texts[it]) }
+        .firstOrNull { productPattern.containsMatchIn(texts[it]) }
     val card = texts.subList(product ?: price, button + 1)
     val afterPrice = texts.subList(price + 1, button)
 
@@ -74,7 +79,7 @@ fun parseOffer(lines: List<OcrLine>, target: TargetApp): ParseResult {
         extraStops = afterPrice.firstNotNullOfOrNull { STOPS.matchEntire(it)?.groupValues?.get(1) }
             ?.let { fixNumberTokens(it).replace('l', '1').replace('I', '1').toIntOrNull() } ?: 0,
         pickup = legs.getOrNull(0),
-        trip = legs.getOrNull(1),
+        trip = legs.getOrNull(1)
     )
     return ParseResult.Ok(offer, unreadable)
 }
