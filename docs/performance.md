@@ -91,7 +91,19 @@ Casi todo el tiempo se va en pedirle cada elemento a la app de viajes. Por eso a
 Se probó además pedir los elementos en bloque (`FLAG_PREFETCH_DESCENDANTS_HYBRID`): con el recorrido corto no
 mejoró nada (133,4 ms con oferta, 239,7 en las otras pantallas).
 
-**Pendiente:** repetir la traza con el build `perf` y este cambio.
+Traza repetida con el build `perf` y este cambio (Pixel 7a, 28/12/2026, 460 s, 197 lecturas en 11 tandas):
+
+| `Semaforo:pantalla` | Antes | Ahora |
+|---|---|---|
+| Mediana | 545,4 ms | 180,6 ms |
+| p95 | 708,9 ms | 280,0 ms |
+| Máximo | 771,7 ms | 323,2 ms |
+| Hilo principal ocupado | 59,5 s de 600 (9,9 %) | 14,1 s de 460 (3,1 %) |
+| Hasta el primer globo, mediana por tanda | 764 ms (6 tandas) | 711 ms (11 tandas) |
+
+Las dos trazas no son el mismo recorrido: en la segunda hubo muchas más ofertas. La comparación sobre las mismas
+pantallas es la de la tabla anterior. En las 5 capturas de esa prueba, 4 con un cartel encima de la tarjeta, los
+números del globo coincidieron con los de la tarjeta.
 
 ### Parser y reglas (JVM)
 
