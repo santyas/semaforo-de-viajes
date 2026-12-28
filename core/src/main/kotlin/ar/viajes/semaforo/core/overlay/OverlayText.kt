@@ -4,6 +4,7 @@ import ar.viajes.semaforo.core.rules.Criterion
 import ar.viajes.semaforo.core.rules.Light
 import ar.viajes.semaforo.core.rules.Reason
 import ar.viajes.semaforo.core.rules.Verdict
+import ar.viajes.semaforo.core.rules.formatDecimalEs
 import ar.viajes.semaforo.core.session.OverlayCommand
 import java.util.Locale
 import kotlin.math.abs
@@ -26,7 +27,7 @@ data class OverlayContent(
     val title: String,
     /** Renglones debajo del título con el globito achicado. */
     val collapsed: List<TextLine> = emptyList(),
-    /** Renglones al tocarlo: todos los datos y un renglón por motivo. */
+    /** Renglones al tocarlo: todos los motivos que no están en el título y los demás datos. */
     val expanded: List<TextLine> = emptyList()
 )
 
@@ -54,7 +55,11 @@ private fun verdictContent(cmd: OverlayCommand.ShowVerdict): OverlayContent {
     val rating = o.rating?.let { String.format(Locale.forLanguageTag("es-AR"), "%.2f", it) } ?: "?"
     fun label(r: Reason): String {
         val text = r.short.replaceFirstChar { it.uppercase() }
-        return if (r.criterion == Criterion.PASSENGER) "$text · ${o.ratingCount ?: "?"} · ★$rating" else text
+        return when (r.criterion) {
+            Criterion.PASSENGER -> "$text · ${o.ratingCount ?: "?"} · ★$rating"
+            Criterion.LONG_TRIP -> text + o.trip?.let { " · ${formatDecimalEs(it.km)} km" }.orEmpty()
+            else -> text
+        }
     }
 
     val money = TextLine(
@@ -72,16 +77,17 @@ private fun verdictContent(cmd: OverlayCommand.ShowVerdict): OverlayContent {
         others.take(MAX_EXTRA_REASONS).forEach { add(TextLine(label(it), it.light)) }
         if (others.size > MAX_EXTRA_REASONS) add(TextLine("+${others.size - MAX_EXTRA_REASONS} más"))
     }
+    // El puntaje ya está en el motivo si el problema es el pasajero.
+    val passenger = "★$rating (${o.ratingCount ?: "?"})"
+        .takeUnless { v.reasons.any { it.criterion == Criterion.PASSENGER } }
+    val info = listOfNotNull(passenger) + v.info
     val expanded = buildList {
         add(money)
-        add(TextLine("★$rating (${o.ratingCount ?: "?"})" + v.info.joinToString("") { " · $it" }))
+        others.forEach { add(TextLine(label(it), it.light)) }
+        if (info.isNotEmpty()) add(TextLine(info.joinToString(" · ")))
         cmd.reoffer?.let {
             val sign = if (it.deltaArs >= 0) "+" else "−"
             add(TextLine("Volvió, $sign${formatThousands(abs(it.deltaArs))}"))
-        }
-        v.reasons.forEach {
-            val color = if (it.light == Light.RED) "Rojo" else "Amarillo"
-            add(TextLine("$color: ${it.short}", it.light))
         }
     }
     val title = if (v.light == Light.GREEN) "Conviene" else v.main?.let(::label) ?: "?"
