@@ -18,7 +18,7 @@ enum class ScreenState { NOT_TARGET, OFFER_HIDDEN, READABLE }
  * Hasta cuántos textos puede haber a la vista con una tarjeta en pantalla. Medido en el Pixel el 2026-12-28:
  * 0 con la tarjeta sola, 2 con el cartel "Radar de viajes" encima; las pantallas sin oferta mostraban 13 o más.
  */
-private const val MAX_TEXTS_WITH_OFFER = 4
+internal const val MAX_TEXTS_WITH_OFFER = 4
 
 /**
  * La app de viajes oculta los textos de su pantalla mientras muestra una oferta: queda el mapa casi sin textos.

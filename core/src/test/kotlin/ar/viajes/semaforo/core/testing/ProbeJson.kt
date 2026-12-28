@@ -1,5 +1,6 @@
 package ar.viajes.semaforo.core.testing
 
+import ar.viajes.semaforo.core.session.ScreenNode
 import ar.viajes.semaforo.core.session.WindowSnapshot
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -33,3 +34,17 @@ fun snapshotsFromProbeJson(file: File): List<WindowSnapshot> {
 }
 
 private fun JsonObject.str(key: String): String? = (this[key] as? JsonPrimitive)?.contentOrNull
+
+/** Las ventanas de un volcado como árbol de [ScreenNode], para recorrerlas igual que en el teléfono. */
+fun probeWindowRoots(file: File): List<Pair<String?, ScreenNode>> =
+    Json.parseToJsonElement(file.readText()).jsonObject["windows"]!!.jsonArray.mapNotNull { w ->
+        val win = w.jsonObject
+        (win["tree"] as? JsonObject)?.let { win.str("package") to ProbeNode(it) }
+    }
+
+private class ProbeNode(private val json: JsonObject) : ScreenNode {
+    override val viewId get() = json.str("id")
+    override val texts get() = listOfNotNull(json.str("text"), json.str("desc"))
+    override val children
+        get() = (json["kids"] as? JsonArray).orEmpty().asSequence().map { ProbeNode(it.jsonObject) }
+}
