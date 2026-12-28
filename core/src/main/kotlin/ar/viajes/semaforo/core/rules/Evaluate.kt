@@ -1,6 +1,5 @@
 package ar.viajes.semaforo.core.rules
 
-import ar.viajes.semaforo.core.model.Dispatch
 import ar.viajes.semaforo.core.model.Field
 import ar.viajes.semaforo.core.model.Offer
 import ar.viajes.semaforo.core.model.Place
@@ -26,8 +25,11 @@ fun evaluate(offer: Offer, unreadable: Set<Field>, config: RuleConfig, minuteOfD
     val rating = offer.rating
     val count = offer.ratingCount
     if (rating != null && count != null) {
-        if (count < config.minPassengerTrips) red(Criterion.PASSENGER, "pasajero nuevo")
-        else if (rating < config.minPassengerRating) red(Criterion.PASSENGER, "puntaje bajo")
+        if (count < config.minPassengerTrips) {
+            red(Criterion.PASSENGER, "pasajero nuevo")
+        } else if (rating < config.minPassengerRating) {
+            red(Criterion.PASSENGER, "puntaje bajo")
+        }
     }
 
     // Sin zonas configuradas no importa dónde es; con zonas, un lugar mal leído nunca deja pasar un verde.
@@ -40,15 +42,23 @@ fun evaluate(offer: Offer, unreadable: Set<Field>, config: RuleConfig, minuteOfD
         val category = zoneCategory(leg.place, config.zones, minuteOfDay)
         when {
             category == ZoneCategory.AVOID -> red(Criterion.ORIGIN_ZONE, "zona a evitar (origen)")
+
             unresolved(leg.place) -> yellow(Criterion.ORIGIN_ZONE, "zona no resuelta")
-            config.originMustBePreferred && category != ZoneCategory.PREFERRED -> red(Criterion.ORIGIN_ZONE, "fuera de tus zonas")
+
+            config.originMustBePreferred && category != ZoneCategory.PREFERRED ->
+                red(Criterion.ORIGIN_ZONE, "fuera de tus zonas")
         }
-        if (leg.km > config.maxPickupKm || leg.minutes > config.maxPickupMinutes) red(Criterion.PICKUP, "lejos del pasajero")
+        if (leg.km > config.maxPickupKm || leg.minutes > config.maxPickupMinutes) {
+            red(Criterion.PICKUP, "lejos del pasajero")
+        }
     }
 
     val destCategory = offer.trip?.let { zoneCategory(it.place, config.zones, minuteOfDay) }
-    if (destCategory == ZoneCategory.AVOID) red(Criterion.DEST_ZONE, "zona a evitar (destino)")
-    else if (offer.trip?.let { unresolved(it.place) } == true) yellow(Criterion.DEST_ZONE, "zona no resuelta")
+    if (destCategory == ZoneCategory.AVOID) {
+        red(Criterion.DEST_ZONE, "zona a evitar (destino)")
+    } else if (offer.trip?.let { unresolved(it.place) } == true) {
+        yellow(Criterion.DEST_ZONE, "zona no resuelta")
+    }
 
     val band = bandAt(config.bands, minuteOfDay)
     checkMinimum(offer.arsPerKm, band.minArsPerKm, config.yellowMarginPct)?.let {
@@ -59,7 +69,9 @@ fun evaluate(offer: Offer, unreadable: Set<Field>, config: RuleConfig, minuteOfD
     }
     config.minFareArs?.let { if (offer.priceArs < it) red(Criterion.MIN_FARE, "monto bajo") }
     val tripKm = offer.trip?.km
-    if (config.maxTripKm != null && tripKm != null && tripKm > config.maxTripKm) yellow(Criterion.LONG_TRIP, "viaje largo")
+    if (config.maxTripKm != null && tripKm != null && tripKm > config.maxTripKm) {
+        yellow(Criterion.LONG_TRIP, "viaje largo")
+    }
 
     reasons.sortBy { it.criterion.ordinal }
     val light = reasons.maxOfOrNull { it.light } ?: Light.GREEN
@@ -67,8 +79,6 @@ fun evaluate(offer: Offer, unreadable: Set<Field>, config: RuleConfig, minuteOfD
 
     val info = buildList {
         if (offer.product == Product.PRIORITY) add("Priority")
-        if (offer.dispatch == Dispatch.SHARED) add("Me interesa")
-        if (offer.verified) add("Verificado")
         if (offer.extraStops > 0) add(if (offer.extraStops == 1) "1 parada" else "${offer.extraStops} paradas")
         offer.bonusPercent?.let { add("Dinámica $it%") }
         if (destCategory == ZoneCategory.PREFERRED) add("Destino preferido")

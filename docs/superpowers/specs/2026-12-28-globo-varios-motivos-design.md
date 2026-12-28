@@ -17,8 +17,10 @@ Zona a evitar (destino)         ← hasta 2 motivos más, cada uno en su color
   Sin color si falta el dato. Si la lectura es dudosa, ningún número se pinta de verde.
 - **Motivos:** primero los rojos y después los amarillos, por prioridad. `$/km` y `$/h` no ocupan un
   renglón extra ni suman a "+N más", porque ya los dice el color del número.
-- **Pasajero:** el motivo lleva la cantidad de viajes y el puntaje.
-- **Expandido:** números, pasajero, reoferta y todos los motivos, con "Rojo:" o "Amarillo:" escrito.
+- **Datos en el motivo:** el del pasajero lleva la cantidad de viajes y el puntaje; el de viaje largo, los km.
+- **Expandido:** números, todos los demás motivos, puntaje del pasajero (si no está en su motivo), paradas,
+  tarifa dinámica, destino preferido y reoferta. No repite el título ni lo que ya dice la tarjeta al lado
+  ("Me interesa", "Verificado").
 
 **No cambia:** el color general (un solo rojo da rojo), las reglas ni la prioridad de los motivos.
 
