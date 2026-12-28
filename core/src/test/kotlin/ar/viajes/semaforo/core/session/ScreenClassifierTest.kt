@@ -1,6 +1,7 @@
 package ar.viajes.semaforo.core.session
 
 import ar.viajes.semaforo.core.model.TargetApp
+import ar.viajes.semaforo.core.testing.TEST_TARGET
 import ar.viajes.semaforo.core.testing.fixtureFile
 import ar.viajes.semaforo.core.testing.snapshotsFromProbeJson
 import kotlin.test.Test
@@ -21,6 +22,29 @@ class ScreenClassifierTest {
             assertEquals(ScreenState.READABLE, state("pantallas-no-oferta/offer-20261205-$it.json"), it)
         }
     }
+
+    /** Visto en el Pixel el 2026-12-28: el cartel del radar sobre la tarjeta deja sus dos textos a la vista. */
+    @Test fun offerUnderTheRadarPillIsHidden() {
+        assertEquals(ScreenState.OFFER_HIDDEN, classify(listOf(mapWindow("Radar de viajes", "2"))))
+    }
+
+    /** La pantalla de inicio con menos textos vista ese día tenía 13. */
+    @Test fun homeScreenWithFewestTextsIsReadable() {
+        assertEquals(ScreenState.READABLE, classify(listOf(mapWindow(*Array(13) { "texto $it" }))))
+    }
+
+    @Test fun fewTextsWithoutMapIsReadable() {
+        val window = mapWindow("Radar de viajes", "2").copy(viewIds = emptySet())
+        assertEquals(ScreenState.READABLE, classify(listOf(window)))
+    }
+
+    private fun mapWindow(vararg texts: String) = WindowSnapshot(
+        packageName = TEST_TARGET.packageName,
+        nodeCount = 40,
+        textCount = texts.size,
+        viewIds = setOf(TEST_TARGET.mapViewId),
+        texts = texts.toList()
+    )
 
     @Test fun otherAppsAreNotTarget() {
         listOf("210401-245-estructura", "210541-029-estructura").forEach {
