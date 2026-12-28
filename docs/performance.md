@@ -83,10 +83,18 @@ Release sin firmar, medido el 16/12/2026:
 | Librerías nativas de ML Kit (4 ABI) | 39,19 MiB | 39,19 MiB | — |
 | Modelos de ML Kit (assets) | 1,22 MiB | 1,22 MiB | — |
 
-Ahora lo que más pesa son las librerías nativas del OCR, una por arquitectura: arm64-v8a 10,57 MiB,
-x86_64 11,10, x86 11,04 y armeabi-v7a 6,48. Un teléfono solo usa una. Dejar solo arm64-v8a ahorraría
-unos 28,6 MiB, pero es una decisión pendiente: el APK dejaría de instalarse en emuladores x86 y en
-teléfonos de 32 bits.
+Después de R8, lo que más pesaba eran las librerías nativas del OCR, una por arquitectura: arm64-v8a
+10,57 MiB, x86_64 11,10, x86 11,04 y armeabi-v7a 6,48. Un teléfono solo usa una, así que release (y
+perf, que la copia) se arma solo para arm64-v8a, la del Pixel 7a y la de los emuladores en una Mac con
+Apple Silicon. Medido el 28/12/2026:
+
+| | Con R8, 4 ABI | Con R8, solo arm64 | Diferencia |
+|---|---|---|---|
+| APK release | 46.339.659 B (44,2 MiB) | 16.253.321 B (15,5 MiB) | −64,9 % |
+
+Contra el release original sin R8 (68,0 MiB), baja un 77 %. El costo: el APK release ya no se instala
+en emuladores x86/x86_64 ni en teléfonos de 32 bits. El debug conserva las cuatro arquitecturas, para
+poder correr los tests de la app en un emulador x86_64 (el de un runner de CI, por ejemplo).
 
 No hizo falta ninguna regla propia para que la app funcione con R8: ML Kit, kotlinx.serialization,
 coroutines y Compose traen las suyas. Por eso [`proguard-rules.pro`](../app/proguard-rules.pro) solo
