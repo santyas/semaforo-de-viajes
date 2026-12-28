@@ -51,7 +51,7 @@ class OfferSession(
                 retries = 0
                 val verdict = evaluate(result.offer, result.unreadable)
                 val previous = shown
-                if (previous != null && isWorseReadOf(previous, result)) {
+                if (previous != null && (isWorseReadOf(previous, result) || misreadZone(previous, result, verdict))) {
                     // Misma tarjeta (mismo precio y destino) leída peor: se mantiene la lectura completa, sin parpadeo.
                     return null to Next.READ_AGAIN_IN_1S
                 }
