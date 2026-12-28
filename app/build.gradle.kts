@@ -43,6 +43,10 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Solo la arquitectura del teléfono (arm64, también la de los emuladores en Mac con Apple Silicon):
+            // saca las librerías nativas del OCR para x86, x86_64 y armeabi-v7a. El debug las conserva todas,
+            // así corre en un emulador x86_64 (por ejemplo el de un runner de CI).
+            ndk { abiFilters += "arm64-v8a" }
         }
         // Igual que release (R8, sin logs de debug) pero firmado con la clave de debug y perfilable desde adb:
         // es el que se instala para medir con Perfetto. Ver docs/performance.md.
