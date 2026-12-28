@@ -1,5 +1,6 @@
 package ar.viajes.semaforo.core.overlay
 
+import ar.viajes.semaforo.core.model.Dispatch
 import ar.viajes.semaforo.core.model.Field
 import ar.viajes.semaforo.core.rules.Criterion
 import ar.viajes.semaforo.core.rules.Light
@@ -35,7 +36,7 @@ class OverlayTextTest {
         assertEquals(OverlayMode.VERDICT, c.mode)
         assertEquals(Light.RED, c.light)
         assertEquals("$/km bajo", c.title)
-        assertEquals(listOf("1.097/km · 45.236/h", "★4,94 (369)", "Rojo: $/km bajo"), c.expanded.map { it.text })
+        assertEquals(listOf("1.097/km · 45.236/h", "★4,94 (369)"), c.expanded.map { it.text })
     }
 
     @Test fun greenVerdictWithInfo() {
@@ -109,17 +110,47 @@ class OverlayTextTest {
         )
     }
 
-    @Test fun expandedListsEveryReasonInItsColor() {
-        val c = shown(newPassenger(1800))
-        assertEquals(
-            listOf(TextLine("Rojo: pasajero nuevo", Light.RED), TextLine("Rojo: $/km bajo", Light.RED)),
-            c.expanded.takeLast(2)
+    @Test fun expandedDoesNotRepeatTheTitleNorTheNumbers() {
+        assertEquals(listOf("1.097/km · 45.236/h"), shown(newPassenger(1800)).expanded.map { it.text })
+    }
+
+    @Test fun expandedListsEveryOtherReasonInItsColor() {
+        val c = withReasons(
+            Reason(Criterion.READ, Light.YELLOW, "lectura dudosa"),
+            Reason(Criterion.ORIGIN_ZONE, Light.RED, "zona a evitar (origen)"),
+            Reason(Criterion.DEST_ZONE, Light.YELLOW, "zona no resuelta"),
+            Reason(Criterion.PICKUP, Light.RED, "lejos del pasajero")
         )
+        assertEquals(
+            listOf(
+                TextLine("Lejos del pasajero", Light.RED),
+                TextLine("Lectura dudosa", Light.YELLOW),
+                TextLine("Zona no resuelta", Light.YELLOW),
+                TextLine("★4,94 (369)")
+            ),
+            c.expanded.drop(1)
+        )
+    }
+
+    /** Lo que ya dice la tarjeta al lado del globito no se repite. */
+    @Test fun sharedAndVerifiedAreNotRepeated() {
+        val offer = offerFixture("pixel-6").copy(dispatch = Dispatch.SHARED, verified = true)
+        val c = shown(OverlayCommand.ShowVerdict(offer, evaluate(offer, emptySet(), config, 600), null))
+        assertEquals("★4,94 (369)", c.expanded[1].text)
+    }
+
+    @Test fun longTripShowsItsKm() {
+        val base = offerFixture("pixel-6")
+        val offer = base.copy(trip = base.trip!!.copy(km = 37.3))
+        val rules = config.copy(maxTripKm = 10.0)
+        val c = shown(OverlayCommand.ShowVerdict(offer, evaluate(offer, emptySet(), rules, 600), null))
+        assertEquals(TextLine("Viaje largo · 37,3 km", Light.YELLOW), c.collapsed[1])
+        assertEquals(TextLine("Viaje largo · 37,3 km", Light.YELLOW), c.expanded[1])
     }
 
     @Test fun reofferLine() {
         val c = shown(verdictOf("pixel-5", Reoffer(14980, 247, 4)))
-        assertEquals("Volvió, +247", c.expanded[2].text)
+        assertEquals("Volvió, +247", c.expanded.last().text)
     }
 
     @Test fun otherModes() {
