@@ -94,6 +94,7 @@ Cada pull request y cada push a `main` o `develop` corre en GitHub Actions
   tabla en el resumen del job.
 
 Las ramas van por PR a `develop` y de `develop` a `main`; `main` solo acepta cambios con el CI en verde.
+El flujo completo está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 Dependabot propone una vez por semana las actualizaciones de Gradle y de las actions.
 
 Para correr lo mismo en tu compu:
